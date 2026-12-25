@@ -9,4 +9,7 @@
 - [DeskStacks](https://raresmihailcristea-cmyk.github.io/deskstacks/): Intelligent Desktop Stacks & Workspace Architecture for macOS.
 - [Polishr](https://raresmihailcristea-cmyk.github.io/polishr/): 3D Device Mockups, 4K Product Demos & App Store Studio.
 - [QVeil](https://raresmihailcristea-cmyk.github.io/qveil/): Post-Quantum Encrypted Chat with Zero Phone Numbers & Apple Secure Enclave Identity.
-- [Petto Companion](https://raresmihailcristea-cmyk.github.io/petto-companion/): 3D Desk Pet & Focus Buddy for macOS.
+- [Petto Companion](https://raresmihailcristea-cmyk.github.io/petto-companion/): 3D Desk Pet & Focus Buddy for macOS ($2.99/mo, $14.99/yr, $29.99 lifetime; App Store: https://apps.apple.com/app/id6843961651).
+
+## Pricing
+- [Pricing & Plans](https://raresmihailcristea-cmyk.github.io/pricing/): Full App Store USD pricing, free trials, and optional lifetime licenses for DeskStacks ($19.99/yr or $34.99 lifetime), Petto Companion ($2.99/mo, $14.99/yr, $29.99 lifetime), UnaCleaner ($19.99/yr or $44.99 lifetime), NotchPilot ($7.99 lifetime), VaultGenie ($7.99/mo, $59.99/yr, $149.99 lifetime), Polishr ($19.99/mo, $119.99/yr, $249.99 lifetime), and QVeil ($7.99/mo or $59.99/yr).
