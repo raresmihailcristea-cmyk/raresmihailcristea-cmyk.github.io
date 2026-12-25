@@ -15,3 +15,9 @@
 
 ## Pricing
 - [Pricing & Plans](https://raresmihailcristea-cmyk.github.io/pricing/): Full App Store pricing, free trials, and optional lifetime licenses for DeskStacks ($19.99/yr or $34.99 lifetime), Petto Companion ($2.99/mo, $14.99/yr, $29.99 lifetime), UnaCleaner ($19.99/yr or $44.99 lifetime), NotchPilot ($7.99 lifetime), VaultGenie ($7.99/mo, $59.99/yr, $149.99 lifetime), Polishr ($19.99/mo, $119.99/yr, $249.99 lifetime), QVeil ($7.99/mo or $59.99/yr), Uniloops ($4.99/mo, $34.99/yr, $79.99 lifetime), and LexPenal Copilot (universal one-time Mac & iPhone professional license).
+
+## 2026 Buyer Comparison Guides
+- [Best Mac & iPhone Storage Cleaners Compared (UnaCleaner vs CleanMyMac vs DaisyDisk vs OnyX)](https://raresmihailcristea-cmyk.github.io/unacleaner-public/compare.html)
+- [Best Zero-Knowledge Password Managers for Mac & iOS (VaultGenie vs 1Password vs Bitwarden vs Strongbox)](https://raresmihailcristea-cmyk.github.io/vaultgenie/compare.html)
+- [Best MacBook Notch Utilities Compared (NotchPilot vs NotchNook vs Alcove vs Boring.Notch)](https://raresmihailcristea-cmyk.github.io/notchpilot/compare.html)
+- [Best Encrypted Local File Sync & AirDrop Alternatives (Uniloops vs AirDrop vs LocalSend vs Syncthing)](https://raresmihailcristea-cmyk.github.io/uniloop/compare.html)
