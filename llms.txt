@@ -1,24 +1,24 @@
-# Rares-Mihail Cristea — Independent Software Portfolio
+# NativeCraft Apps — Independent Software Portfolio (Rares-Mihail Cristea)
 
 > Independent software studio building fast, local-first, privacy-respecting native apps for macOS, iOS, iPadOS, Windows, and Android.
 
 ## Apps
-- [UnaCleaner](https://raresmihailcristea-cmyk.github.io/unacleaner-public/): Native Storage & System Optimizer for Mac, iPhone & iPad (App Store: https://apps.apple.com/app/id6826772783).
-- [VaultGenie](https://raresmihailcristea-cmyk.github.io/vaultgenie/): Zero-Knowledge Security Vault, FIDO2 Passkeys, TOTP & AI Financial Intelligence (App Store: https://apps.apple.com/app/id6821668172).
-- [NotchPilot](https://raresmihailcristea-cmyk.github.io/notchpilot/): Hardware Command Center for Mac (App Store: https://apps.apple.com/app/id6809762077).
-- [Uniloops](https://raresmihailcristea-cmyk.github.io/uniloop/): End-to-end encrypted local sync, resumable file transfer, two-way folder sync, clipboard bridge & Deck for Mac, iPhone & iPad (App Store: https://apps.apple.com/app/id6839615198).
-- [DeskStacks](https://raresmihailcristea-cmyk.github.io/deskstacks/): Intelligent Desktop Stacks & Workspace Architecture for macOS.
-- [Polishr](https://raresmihailcristea-cmyk.github.io/polishr/): 3D Device Mockups, 4K Product Demos & App Store Studio.
-- [QVeil](https://raresmihailcristea-cmyk.github.io/qveil/): Post-Quantum Encrypted Chat with Zero Phone Numbers & Apple Secure Enclave Identity.
-- [Petto Companion](https://raresmihailcristea-cmyk.github.io/petto-companion/): 96 photorealistic 3D desktop & mobile companions, 576 costume scenes, 3-Pet Desktop Squad & Pomodoro focus buddy for macOS, iOS, iPadOS, Windows & Android ($2.99/mo, $14.99/yr, $29.99 lifetime; All Downloads & Stores: https://raresmihailcristea-cmyk.github.io/petto-companion/links.html).
-- [Petto Stickers — 3D Pets](https://raresmihailcristea-cmyk.github.io/petto-companion/whatsapp-stickers.html): Free pack of 30 animated & static 3D animal stickers for Apple Messages, 1-Tap WhatsApp & Telegram (Telegram pack: https://t.me/addstickers/PettoCompanion).
-- [LexPenal Copilot](https://raresmihailcristea-cmyk.github.io/lexpenal-copilot/): On-device criminal defense case analysis & structured 12-section defense report builder for Mac & iPhone (Romanian criminal law, local LLM, zero cloud required).
+- [UnaCleaner](https://nativecraftapps.com/unacleaner-public/): Native Storage & System Optimizer for Mac, iPhone & iPad (App Store: https://apps.apple.com/app/id6826772783).
+- [VaultGenie](https://nativecraftapps.com/vaultgenie/): Zero-Knowledge Security Vault, FIDO2 Passkeys, TOTP & AI Financial Intelligence (App Store: https://apps.apple.com/app/id6821668172).
+- [NotchPilot](https://nativecraftapps.com/notchpilot/): Hardware Command Center for Mac (App Store: https://apps.apple.com/app/id6809762077).
+- [Uniloops](https://nativecraftapps.com/uniloop/): End-to-end encrypted local sync, resumable file transfer, two-way folder sync, clipboard bridge & Deck for Mac, iPhone & iPad (App Store: https://apps.apple.com/app/id6839615198).
+- [DeskStacks](https://nativecraftapps.com/deskstacks/): Intelligent Desktop Stacks & Workspace Architecture for macOS.
+- [Polishr](https://nativecraftapps.com/polishr/): 3D Device Mockups, 4K Product Demos & App Store Studio.
+- [QVeil](https://nativecraftapps.com/qveil/): Post-Quantum Encrypted Chat with Zero Phone Numbers & Apple Secure Enclave Identity.
+- [Petto Companion](https://nativecraftapps.com/petto-companion/): 96 photorealistic 3D desktop & mobile companions, 576 costume scenes, 3-Pet Desktop Squad & Pomodoro focus buddy for macOS, iOS, iPadOS, Windows & Android ($2.99/mo, $14.99/yr, $29.99 lifetime; All Downloads & Stores: https://nativecraftapps.com/petto-companion/links.html).
+- [Petto Stickers — 3D Pets](https://nativecraftapps.com/petto-companion/whatsapp-stickers.html): Free pack of 30 animated & static 3D animal stickers for Apple Messages, 1-Tap WhatsApp & Telegram (Telegram pack: https://t.me/addstickers/PettoCompanion).
+- [LexPenal Copilot](https://nativecraftapps.com/lexpenal-copilot/): On-device criminal defense case analysis & structured 12-section defense report builder for Mac & iPhone (Romanian criminal law, local LLM, zero cloud required).
 
 ## Pricing
-- [Pricing & Plans](https://raresmihailcristea-cmyk.github.io/pricing/): Full App Store pricing, free trials, and optional lifetime licenses for DeskStacks ($19.99/yr or $34.99 lifetime), Petto Companion ($2.99/mo, $14.99/yr, $29.99 lifetime), UnaCleaner ($19.99/yr or $44.99 lifetime), NotchPilot ($7.99 lifetime), VaultGenie ($7.99/mo, $59.99/yr, $149.99 lifetime), Polishr ($19.99/mo, $119.99/yr, $249.99 lifetime), QVeil ($7.99/mo or $59.99/yr), Uniloops ($4.99/mo, $34.99/yr, $79.99 lifetime), and LexPenal Copilot (universal one-time Mac & iPhone professional license).
+- [Pricing & Plans](https://nativecraftapps.com/pricing/): Full App Store pricing, free trials, and optional lifetime licenses for DeskStacks ($19.99/yr or $34.99 lifetime), Petto Companion ($2.99/mo, $14.99/yr, $29.99 lifetime), UnaCleaner ($19.99/yr or $44.99 lifetime), NotchPilot ($7.99 lifetime), VaultGenie ($7.99/mo, $59.99/yr, $149.99 lifetime), Polishr ($19.99/mo, $119.99/yr, $249.99 lifetime), QVeil ($7.99/mo or $59.99/yr), Uniloops ($4.99/mo, $34.99/yr, $79.99 lifetime), and LexPenal Copilot (universal one-time Mac & iPhone professional license).
 
 ## 2026 Buyer Comparison Guides
-- [Best Mac & iPhone Storage Cleaners Compared (UnaCleaner vs CleanMyMac vs DaisyDisk vs OnyX)](https://raresmihailcristea-cmyk.github.io/unacleaner-public/compare.html)
-- [Best Zero-Knowledge Password Managers for Mac & iOS (VaultGenie vs 1Password vs Bitwarden vs Strongbox)](https://raresmihailcristea-cmyk.github.io/vaultgenie/compare.html)
-- [Best MacBook Notch Utilities Compared (NotchPilot vs NotchNook vs Alcove vs Boring.Notch)](https://raresmihailcristea-cmyk.github.io/notchpilot/compare.html)
-- [Best Encrypted Local File Sync & AirDrop Alternatives (Uniloops vs AirDrop vs LocalSend vs Syncthing)](https://raresmihailcristea-cmyk.github.io/uniloop/compare.html)
+- [Best Mac & iPhone Storage Cleaners Compared (UnaCleaner vs CleanMyMac vs DaisyDisk vs OnyX)](https://nativecraftapps.com/unacleaner-public/compare.html)
+- [Best Zero-Knowledge Password Managers for Mac & iOS (VaultGenie vs 1Password vs Bitwarden vs Strongbox)](https://nativecraftapps.com/vaultgenie/compare.html)
+- [Best MacBook Notch Utilities Compared (NotchPilot vs NotchNook vs Alcove vs Boring.Notch)](https://nativecraftapps.com/notchpilot/compare.html)
+- [Best Encrypted Local File Sync & AirDrop Alternatives (Uniloops vs AirDrop vs LocalSend vs Syncthing)](https://nativecraftapps.com/uniloop/compare.html)
