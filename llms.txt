@@ -1,6 +1,6 @@
-# Rares-Mihail Cristea — Native Apple Apps Portfolio
+# Rares-Mihail Cristea — Independent Software Portfolio
 
-> Independent Apple software studio building fast, local-first, privacy-respecting native macOS, iPhone, and iPad apps in Swift & SwiftUI.
+> Independent software studio building fast, local-first, privacy-respecting native apps for macOS, iOS, iPadOS, Windows, and Android.
 
 ## Apps
 - [UnaCleaner](https://raresmihailcristea-cmyk.github.io/unacleaner-public/): Native Storage & System Optimizer for Mac, iPhone & iPad (App Store: https://apps.apple.com/app/id6826772783).
@@ -10,7 +10,8 @@
 - [DeskStacks](https://raresmihailcristea-cmyk.github.io/deskstacks/): Intelligent Desktop Stacks & Workspace Architecture for macOS.
 - [Polishr](https://raresmihailcristea-cmyk.github.io/polishr/): 3D Device Mockups, 4K Product Demos & App Store Studio.
 - [QVeil](https://raresmihailcristea-cmyk.github.io/qveil/): Post-Quantum Encrypted Chat with Zero Phone Numbers & Apple Secure Enclave Identity.
-- [Petto Companion](https://raresmihailcristea-cmyk.github.io/petto-companion/): 3D Desk Pet & Focus Buddy for macOS ($2.99/mo, $14.99/yr, $29.99 lifetime).
+- [Petto Companion](https://raresmihailcristea-cmyk.github.io/petto-companion/): 96 photorealistic 3D desktop & mobile companions, 576 costume scenes, 3-Pet Desktop Squad & Pomodoro focus buddy for macOS, iOS, iPadOS, Windows & Android ($2.99/mo, $14.99/yr, $29.99 lifetime; All Downloads & Stores: https://raresmihailcristea-cmyk.github.io/petto-companion/links.html).
+- [Petto Stickers — 3D Pets](https://raresmihailcristea-cmyk.github.io/petto-companion/whatsapp-stickers.html): Free pack of 30 animated & static 3D animal stickers for Apple Messages, 1-Tap WhatsApp & Telegram (Telegram pack: https://t.me/addstickers/PettoCompanion).
 - [LexPenal Copilot](https://raresmihailcristea-cmyk.github.io/lexpenal-copilot/): On-device criminal defense case analysis & structured 12-section defense report builder for Mac & iPhone (Romanian criminal law, local LLM, zero cloud required).
 
 ## Pricing

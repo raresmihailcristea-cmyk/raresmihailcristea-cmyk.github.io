@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Native Apple Apps — UnaCleaner, VaultGenie, NotchPilot, DeskStacks, Polishr, QVeil &amp; Petto</title>
-  <meta name="description" content="Independent Apple software studio crafting native SwiftUI apps for macOS, iPhone, and iPad: UnaCleaner, VaultGenie, NotchPilot, DeskStacks, Polishr, QVeil, and Petto Companion." />
+  <title>Rares-Mihail Cristea — Native Apple, Windows &amp; Android Apps Portfolio</title>
+  <meta name="description" content="Independent software studio crafting fast, local-first apps for macOS, iOS, iPadOS, Windows, and Android: UnaCleaner, VaultGenie, NotchPilot, DeskStacks, Polishr, QVeil, Petto Companion, Petto Stickers, LexPenal Copilot, and Uniloops." />
   <link rel="canonical" href="https://raresmihailcristea-cmyk.github.io/" />
   <!-- VERIFICATION_TAGS -->
   <script type="application/ld+json">
@@ -26,9 +26,10 @@
           {"@type": "SoftwareApplication", "position": 4, "name": "DeskStacks", "operatingSystem": "macOS", "url": "https://raresmihailcristea-cmyk.github.io/deskstacks/"},
           {"@type": "SoftwareApplication", "position": 5, "name": "Polishr", "operatingSystem": "macOS, iOS, iPadOS", "url": "https://raresmihailcristea-cmyk.github.io/polishr/"},
           {"@type": "SoftwareApplication", "position": 6, "name": "QVeil", "operatingSystem": "macOS, iOS", "url": "https://raresmihailcristea-cmyk.github.io/qveil/"},
-          {"@type": "SoftwareApplication", "position": 7, "name": "Petto Companion", "operatingSystem": "macOS", "url": "https://raresmihailcristea-cmyk.github.io/petto-companion/"},
-          {"@type": "SoftwareApplication", "position": 8, "name": "LexPenal Copilot", "operatingSystem": "macOS, iOS", "url": "https://raresmihailcristea-cmyk.github.io/lexpenal-copilot/"},
-          {"@type": "SoftwareApplication", "position": 9, "name": "Uniloops", "operatingSystem": "macOS, iOS, iPadOS", "url": "https://raresmihailcristea-cmyk.github.io/uniloop/"}
+          {"@type": "SoftwareApplication", "position": 7, "name": "Petto Companion", "operatingSystem": "macOS, iOS, iPadOS, Windows, Android", "url": "https://raresmihailcristea-cmyk.github.io/petto-companion/"},
+          {"@type": "SoftwareApplication", "position": 8, "name": "Petto Stickers — 3D Pets", "operatingSystem": "iOS, iPadOS, WhatsApp, Telegram", "offers": {"@type": "Offer", "price": "0.00", "priceCurrency": "USD"}, "url": "https://raresmihailcristea-cmyk.github.io/petto-companion/whatsapp-stickers.html"},
+          {"@type": "SoftwareApplication", "position": 9, "name": "LexPenal Copilot", "operatingSystem": "macOS, iOS", "url": "https://raresmihailcristea-cmyk.github.io/lexpenal-copilot/"},
+          {"@type": "SoftwareApplication", "position": 10, "name": "Uniloops", "operatingSystem": "macOS, iOS, iPadOS", "url": "https://raresmihailcristea-cmyk.github.io/uniloop/"}
         ]
       }
     ]
@@ -47,9 +48,22 @@
     h1 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.025em; margin: 8px 0 12px; }
     .lede { max-width: 65ch; color: var(--muted); font-size: 17px; margin: 0; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 28px; }
-    a.card { display: block; text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; transition: transform 150ms ease-out, border-color 150ms ease; }
-    a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    a.card { display: block; text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), border-color 150ms ease; }
+    @media (hover: hover) and (pointer: fine) {
+      a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    }
+    a.card:active { transform: scale(0.985); }
+    @media (prefers-reduced-motion: reduce) {
+      a.card { transition: opacity 150ms ease, border-color 150ms ease; }
+      a.card:hover, a.card:active { transform: none; }
+    }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
     .card h2 { margin: 0 0 6px; font-size: 19px; letter-spacing: -0.015em; }
+    .card-head h2 { margin: 0; }
+    .pill-free { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: rgba(22,91,104,0.12); color: var(--accent); white-space: nowrap; }
+    @media (prefers-color-scheme: dark) {
+      .pill-free { background: rgba(123,199,214,0.16); }
+    }
     .card p { margin: 0; color: var(--muted); font-size: 14px; }
     .tag { display: inline-block; margin-top: 12px; font-size: 12px; font-weight: 600; color: var(--accent); }
     footer { margin-top: 44px; font-size: 13px; color: var(--muted); }
@@ -59,9 +73,9 @@
 <body>
   <main>
     <header>
-      <div class="eyebrow">Native Apple Software Portfolio</div>
-      <h1>Fast, local-first apps engineered for macOS, iPhone &amp; iPad</h1>
-      <p class="lede">Built natively in Swift &amp; SwiftUI for Apple Silicon — zero web bloat, strict local privacy, and 3-day free trials on the App Store.</p>
+      <div class="eyebrow">Independent Software Portfolio</div>
+      <h1>Fast, local-first apps engineered for Apple, Windows &amp; Android</h1>
+      <p class="lede">Crafted natively in Swift, SwiftUI &amp; Metal for Apple Silicon — plus cross-platform Windows &amp; Android editions with strict local privacy and 3-day free trials.</p>
     </header>
     <section class="grid">
       <a class="card" href="https://raresmihailcristea-cmyk.github.io/unacleaner-public/">
@@ -96,8 +110,16 @@
       </a>
       <a class="card" href="https://raresmihailcristea-cmyk.github.io/petto-companion/">
         <h2>Petto Companion</h2>
-        <p>96 photorealistic 3D desktop companions and focus buddies crafted for macOS.</p>
-        <span class="tag">macOS →</span>
+        <p>96 photorealistic 3D companions, 576 costume scenes, 3-Pet Desktop Squad &amp; Pomodoro focus buddy — 100% local &amp; private.</p>
+        <span class="tag">macOS · iOS · iPadOS · Windows · Android →</span>
+      </a>
+      <a class="card" href="https://raresmihailcristea-cmyk.github.io/petto-companion/whatsapp-stickers.html">
+        <div class="card-head">
+          <h2>Petto Stickers — 3D Pets</h2>
+          <span class="pill-free">Free</span>
+        </div>
+        <p>30 animated &amp; static 3D animal stickers for Apple Messages, 1-Tap WhatsApp &amp; Telegram — zero ads, zero tracking.</p>
+        <span class="tag">iMessage · WhatsApp · Telegram →</span>
       </a>
       <a class="card" href="https://raresmihailcristea-cmyk.github.io/lexpenal-copilot/">
         <h2>LexPenal Copilot</h2>
@@ -111,7 +133,7 @@
       </a>
     </section>
     <footer>
-      <a href="/pricing/">Pricing &amp; Plans</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/robots.txt">Robots</a> · <a href="/llms.txt">llms.txt</a>
+      <a href="/pricing/">Pricing &amp; Plans</a> · <a href="https://raresmihailcristea-cmyk.github.io/petto-companion/links.html">Petto Links &amp; Downloads</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/robots.txt">Robots</a> · <a href="/llms.txt">llms.txt</a>
     </footer>
   </main>
 </body>
