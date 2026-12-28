@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Extractr Privacy Policy — Zero-Tracking Local-First Guarantee | NativeCraft Apps"
+  description="Privacy Policy for Extractr by NativeCraft Apps. 100% on-device PDFKit, Vision OCR, and SQLite FTS5 processing with zero advertising or analytics SDKs."
+  canonicalPath="/extractr/privacy/"
+  activeNav="support"
+>
+  <section class="legal-head container">
+    <div class="crumb-row">
+      <a class="back-link" href="/apps/extractr/">← Back to Extractr</a>
+    </div>
+    <span class="eyebrow">EXTRACTR · PRIVACY POLICY</span>
+    <h1 class="display-hero">Extractr Privacy Policy</h1>
+    <p class="lede">
+      Effective Date: December 28, 2026 · Publisher: NativeCraft Apps (Rareș-Mihail Cristea, Bucharest, Romania, EU).
+    </p>
+  </section>
+
+  <section class="section-tight container">
+    <div class="card legal-card legal-prose">
+      <h2>1. Data Not Collected</h2>
+      <p>
+        Extractr is engineered as a <strong>local-first, zero-tracking</strong> document studio. NativeCraft Apps does <strong>not</strong> collect, store, rent, sell, or transmit your documents, OCR text, search indexes, personal identifiers, or usage telemetry to studio servers.
+      </p>
+
+      <h2>2. On-Device Document Processing</h2>
+      <ul>
+        <li><strong>PDF &amp; Office Extraction:</strong> PDFKit parsing, DOCX/XLSX/PPTX archive decoding, Apple Vision OCR, and SQLite FTS5 indexing execute strictly on your device.</li>
+        <li><strong>Local Storage:</strong> Imported files, extracted text, annotations, and search indexes remain inside your device’s sandboxed storage or user-selected folders.</li>
+        <li><strong>Zero Ad or Analytics SDKs:</strong> Extractr contains zero third-party advertising networks, cross-app trackers, or behavioral analytics libraries.</li>
+      </ul>
+
+      <h2>3. Optional User-Enabled Cloud or BYOK AI Features</h2>
+      <p>
+        If Extractr offers optional Bring-Your-Own-Key (BYOK) third-party AI integrations or optional iCloud synchronization, those features remain <strong>disabled by default</strong> and require your explicit opt-in consent. When you enable a third-party AI provider with your own API key, only the specific excerpt you choose to process is sent directly from your device to that provider under that provider’s privacy terms. Enabling <strong>Strict Local-Only Mode</strong> blocks all outbound AI requests.
+      </p>
+
+      <h2>4. Purchases &amp; Billing</h2>
+      <p>
+        Any Apple App Store purchases or subscriptions are processed exclusively by Apple via StoreKit 2. NativeCraft Apps never receives your payment card details.
+      </p>
+
+      <h2>5. Support Communications &amp; Your Rights (GDPR / CCPA)</h2>
+      <p>
+        If you email <a class="mono" href="mailto:extractr@nativecraftapps.com">extractr@nativecraftapps.com</a> or <a class="mono" href="mailto:privacy@nativecraftapps.com">privacy@nativecraftapps.com</a>, your email address and message content are used solely to respond to your request and are deleted upon request. To exercise your rights or manage privacy controls, visit <a href="/extractr/privacy-choices/">Extractr User Privacy Choices</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-head { padding-top: 32px; padding-bottom: 12px; }
+  .crumb-row { margin-bottom: 12px; }
+  .back-link { font-size: 13.5px; font-weight: 600; color: var(--accent-primary); text-decoration: none; }
+  .legal-card { padding: 30px; max-width: 78ch; }
+  .legal-prose h2 { margin: 24px 0 8px; font-size: 20px; letter-spacing: -0.02em; }
+  .legal-prose h2:first-child { margin-top: 0; }
+  .legal-prose p, .legal-prose li { color: var(--ink-secondary); font-size: 15px; line-height: 1.7; }
+  .legal-prose ul { margin: 8px 0 14px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .legal-prose a { color: var(--accent-primary); text-decoration: none; font-weight: 600; }
+</style>

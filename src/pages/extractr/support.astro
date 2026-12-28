@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Extractr Support — Direct Maker Help & FAQ | NativeCraft Apps"
+  description="Direct support, troubleshooting, system requirements, and frequently asked questions for Extractr by NativeCraft Apps."
+  canonicalPath="/extractr/support/"
+  activeNav="support"
+>
+  <section class="legal-head container">
+    <div class="crumb-row">
+      <a class="back-link" href="/apps/extractr/">← Back to Extractr</a>
+    </div>
+    <span class="eyebrow">EXTRACTR · SUPPORT &amp; DOCUMENTATION</span>
+    <h1 class="display-hero">Extractr Support</h1>
+    <p class="lede">
+      Direct support straight from the developer of Extractr—no ticket walls, no automated bots, and no cloud telemetry required to get help.
+    </p>
+  </section>
+
+  <section class="section-tight container">
+    <div class="legal-grid">
+      <article class="card legal-card">
+        <span class="eyebrow">DIRECT CONTACT</span>
+        <h2>Contact the developer</h2>
+        <p>
+          For bug reports, OCR or PDFKit parsing questions, early-access inquiries, or license assistance, email our dedicated product address:
+        </p>
+        <div class="contact-bar">
+          <a class="mono contact-addr" href="mailto:extractr@nativecraftapps.com">extractr@nativecraftapps.com</a>
+          <a class="btn btn-primary btn-sm" href="mailto:extractr@nativecraftapps.com?subject=Extractr%20Support">Email Support</a>
+        </div>
+        <p class="small-note">
+          General studio support: <a class="mono" href="mailto:support@nativecraftapps.com">support@nativecraftapps.com</a> · Typical response within 1–2 business days.
+        </p>
+      </article>
+
+      <article class="card legal-card">
+        <span class="eyebrow">SYSTEM REQUIREMENTS</span>
+        <h2>Supported platforms &amp; local processing</h2>
+        <ul>
+          <li><strong>Apple Platforms:</strong> Native Swift &amp; SwiftUI using Apple PDFKit, Apple Vision OCR, native Office ZIP/XML parsing, and local SQLite FTS5 indexing.</li>
+          <li><strong>100% Offline Core:</strong> Document ingestion, optical character recognition, full-text search, and Markdown/JSON export work entirely without an internet connection.</li>
+          <li><strong>Privacy &amp; Data Rights:</strong> Read our <a href="/extractr/privacy/">Privacy Policy</a> and <a href="/extractr/privacy-choices/">User Privacy Choices</a>.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-tight container">
+    <div class="card legal-card">
+      <span class="eyebrow">FREQUENTLY ASKED QUESTIONS</span>
+      <h2>Troubleshooting &amp; common questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Does Extractr upload my PDFs or scans to any cloud OCR API?</h3>
+          <p>No. Extractr performs PDFKit text extraction, Office XML parsing, Apple Vision OCR, and SQLite FTS5 indexing completely on your own device with zero per-page cloud fees.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I enable strict Local-Only mode?</h3>
+          <p>Open <strong>Settings → Processing &amp; Privacy</strong> inside Extractr and enable <strong>Strict Local-Only Mode</strong>. This guarantees optional cloud AI providers and optional sync toggles stay completely disabled.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I report a document parsing issue without sharing confidential files?</h3>
+          <p>Describe the file format (scanned PDF, DOCX, XLSX, PPTX), OS version, and observed behavior in an email to <a class="mono" href="mailto:extractr@nativecraftapps.com">extractr@nativecraftapps.com</a>. Never send confidential documents unless fully redacted.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-head { padding-top: 32px; padding-bottom: 12px; }
+  .crumb-row { margin-bottom: 12px; }
+  .back-link { font-size: 13.5px; font-weight: 600; color: var(--accent-primary); text-decoration: none; }
+  .legal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .legal-card { padding: 26px; }
+  .legal-card h2 { margin: 8px 0 12px; font-size: 22px; letter-spacing: -0.02em; }
+  .legal-card p, .legal-card li { color: var(--ink-secondary); font-size: 14.5px; line-height: 1.65; }
+  .legal-card ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .legal-card a { color: var(--accent-primary); text-decoration: none; font-weight: 600; }
+  .contact-bar { margin: 16px 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border: 1px solid var(--border-hairline); border-radius: var(--radius-md); background: var(--surface-subtle); }
+  .contact-addr { font-size: 13.5px; }
+  .small-note { font-size: 13px !important; margin-top: 8px; }
+  .faq-list { display: flex; flex-direction: column; gap: 16px; margin-top: 12px; }
+  .faq-item { padding-top: 14px; border-top: 1px solid var(--border-hairline); }
+  .faq-item:first-child { padding-top: 0; border-top: none; }
+  .faq-item h3 { margin: 0 0 6px; font-size: 16px; letter-spacing: -0.01em; }
+  .faq-item p { margin: 0; }
+  @media (max-width: 820px) { .legal-grid { grid-template-columns: 1fr; } }
+</style>

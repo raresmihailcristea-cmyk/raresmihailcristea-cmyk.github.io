@@ -1679,7 +1679,7 @@ export const APPS: AppProduct[] = [
         answer: 'Extractr is in active pre-release preparation. Email extractr@nativecraftapps.com to request early access or release notifications.',
       },
     ],
-    privacyUrl: '/support/#privacy',
+    privacyUrl: 'https://nativecraftapps.com/extractr/privacy/',
     schemaCategory: 'ProductivityApplication',
     schemaOffers: [],
   },

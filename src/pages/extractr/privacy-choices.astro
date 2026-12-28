@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Extractr User Privacy Choices — Data Controls & GDPR/CCPA | NativeCraft Apps"
+  description="Manage local-first privacy settings, delete local indexes, disable optional BYOK cloud features, or submit GDPR/CCPA requests for Extractr."
+  canonicalPath="/extractr/privacy-choices/"
+  activeNav="support"
+>
+  <section class="legal-head container">
+    <div class="crumb-row">
+      <a class="back-link" href="/apps/extractr/">← Back to Extractr</a>
+    </div>
+    <span class="eyebrow">EXTRACTR · USER PRIVACY CHOICES</span>
+    <h1 class="display-hero">User Privacy Choices</h1>
+    <p class="lede">
+      You have complete sovereignty over every document, OCR output, and SQLite search index created in Extractr.
+    </p>
+  </section>
+
+  <section class="section-tight container">
+    <div class="card legal-card legal-prose">
+      <h2>1. Strict Local-Only Mode (In-App Control)</h2>
+      <p>
+        Extractr operates 100% locally by default. Inside <strong>Settings → Processing &amp; Privacy</strong>, you can enable <strong>Strict Local-Only Mode</strong> to guarantee zero outbound cloud AI calls and keep all extraction strictly on your device.
+      </p>
+
+      <h2>2. Export &amp; Complete Local Deletion</h2>
+      <ul>
+        <li><strong>Export Your Data:</strong> Export extracted text, structured tables, and Markdown files locally at any time without lock-in.</li>
+        <li><strong>Delete Individual Items or Workspaces:</strong> Remove any document or rebuild/clear the local SQLite FTS5 index directly inside the app.</li>
+        <li><strong>Full App Removal:</strong> Uninstalling Extractr removes its sandboxed local container data immediately. Because NativeCraft Apps operates no central cloud account database for Extractr, no remote server copies exist to purge.</li>
+      </ul>
+
+      <h2>3. Revoke Optional BYOK API Keys</h2>
+      <p>
+        If you previously configured a personal third-party AI API key, you can remove it at any time in Extractr’s settings (stored locally in Apple Keychain) and revoke it from your provider’s dashboard.
+      </p>
+
+      <h2>4. Direct GDPR / CCPA / DSAR Requests</h2>
+      <p>
+        For any privacy question, data-access request, or deletion of past support emails, write directly to <a class="mono" href="mailto:privacy@nativecraftapps.com">privacy@nativecraftapps.com</a>. We respond promptly without automated gatekeeping. See also the full <a href="/extractr/privacy/">Extractr Privacy Policy</a> and <a href="/extractr/support/">Extractr Support</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-head { padding-top: 32px; padding-bottom: 12px; }
+  .crumb-row { margin-bottom: 12px; }
+  .back-link { font-size: 13.5px; font-weight: 600; color: var(--accent-primary); text-decoration: none; }
+  .legal-card { padding: 30px; max-width: 78ch; }
+  .legal-prose h2 { margin: 24px 0 8px; font-size: 20px; letter-spacing: -0.02em; }
+  .legal-prose h2:first-child { margin-top: 0; }
+  .legal-prose p, .legal-prose li { color: var(--ink-secondary); font-size: 15px; line-height: 1.7; }
+  .legal-prose ul { margin: 8px 0 14px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .legal-prose a { color: var(--accent-primary); text-decoration: none; font-weight: 600; }
+</style>
