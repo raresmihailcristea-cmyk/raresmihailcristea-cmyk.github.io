@@ -1,0 +1,95 @@
+/* NativeCraft Apps — Swiss Architectural Craft Design Tokens (DESIGN.md) */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces (Light Mode Editorial Default) */
+  --bg-canvas: #f4f6f5;
+  --bg-surface: #ffffff;
+  --bg-recessed: #e8ecee;
+  --bg-nav: rgba(244, 246, 245, 0.86);
+
+  /* Ink (WCAG AA/AAA calibrated) */
+  --ink-primary: #0e151b;
+  --ink-secondary: #465865;
+  --ink-tertiary: #5d707e;
+
+  /* Single Studio Accent: Deep Petrol Slate */
+  --accent-primary: #165b68;
+  --accent-primary-hover: #104752;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(22, 91, 104, 0.1);
+  --accent-border: rgba(22, 91, 104, 0.24);
+
+  /* Inverted Flagship Spotlight (Von Restorff Isolation) */
+  --hero-inverted-start: #0f3842;
+  --hero-inverted-end: #165b68;
+
+  /* Hairlines & Status */
+  --border-hairline: rgba(14, 21, 27, 0.085);
+  --border-strong: rgba(14, 21, 27, 0.16);
+  --status-live: #157a54;
+  --status-live-soft: rgba(21, 122, 84, 0.11);
+  --status-review: #9a5b13;
+  --status-review-soft: rgba(154, 91, 19, 0.11);
+  --status-free: #165b68;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgba(14, 21, 27, 0.04), 0 12px 28px rgba(14, 21, 27, 0.055);
+  --shadow-card-hover: 0 2px 6px rgba(14, 21, 27, 0.06), 0 18px 36px rgba(14, 21, 27, 0.085);
+  --shadow-stage: inset 0 1px 2px rgba(14, 21, 27, 0.05);
+
+  /* Concentric Radii */
+  --radius-outer: 20px;
+  --radius-inner: 12px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+
+  /* Typography */
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Layout */
+  --container-max: 1160px;
+  --nav-height: 64px;
+
+  /* Motion (Emil Kowalski Craft) */
+  --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-ease-morph: cubic-bezier(0.77, 0, 0.175, 1);
+  --motion-fast: 150ms;
+  --motion-base: 220ms;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-canvas: #0d1217;
+  --bg-surface: #141c24;
+  --bg-recessed: #1b2530;
+  --bg-nav: rgba(13, 18, 23, 0.86);
+
+  --ink-primary: #f2f6f8;
+  --ink-secondary: #9fb1be;
+  --ink-tertiary: #7f94a3;
+
+  --accent-primary: #6ec4d4;
+  --accent-primary-hover: #8cd4e2;
+  --accent-ink: #0b1318;
+  --accent-soft: rgba(110, 196, 212, 0.14);
+  --accent-border: rgba(110, 196, 212, 0.3);
+
+  --hero-inverted-start: #0f3842;
+  --hero-inverted-end: #175461;
+
+  --border-hairline: rgba(242, 246, 248, 0.09);
+  --border-strong: rgba(242, 246, 248, 0.18);
+  --status-live: #3bd095;
+  --status-live-soft: rgba(59, 208, 149, 0.14);
+  --status-review: #f0b254;
+  --status-review-soft: rgba(240, 178, 84, 0.14);
+  --status-free: #6ec4d4;
+
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-card-hover: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 32px rgba(0, 0, 0, 0.28);
+  --shadow-stage: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}

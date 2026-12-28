@@ -1,0 +1,350 @@
+{
+  "petto-companion": {
+    "icon": "/media/petto-companion/icon.webp",
+    "shots": [
+      {
+        "file": "/media/petto-companion/01-studio-light.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 59.8
+      },
+      {
+        "file": "/media/petto-companion/02-studio-fierce-dark.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 59.4
+      },
+      {
+        "file": "/media/petto-companion/03-desktop-floating.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 41.0
+      },
+      {
+        "file": "/media/petto-companion/04-iphone-stage.webp",
+        "width": 506,
+        "height": 1100,
+        "kb": 29.2
+      }
+    ]
+  },
+  "petto-stickers": {
+    "icon": "/media/petto-stickers/icon.webp",
+    "shots": [
+      {
+        "file": "/media/petto-stickers/01-messages-drawer.webp",
+        "width": 506,
+        "height": 1100,
+        "kb": 30.4
+      },
+      {
+        "file": "/media/petto-stickers/02-animated-companions.webp",
+        "width": 506,
+        "height": 1100,
+        "kb": 27.5
+      },
+      {
+        "file": "/media/petto-stickers/03-dark-static-pack.webp",
+        "width": 506,
+        "height": 1100,
+        "kb": 31.6
+      },
+      {
+        "file": "/media/petto-stickers/04-ipad-pack.webp",
+        "width": 825,
+        "height": 1100,
+        "kb": 39.3
+      }
+    ]
+  },
+  "unacleaner": {
+    "icon": "/media/unacleaner/icon.webp",
+    "shots": [
+      {
+        "file": "/media/unacleaner/01-system-optimizer.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 51.8
+      },
+      {
+        "file": "/media/unacleaner/02-disk-visualizer.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 52.7
+      },
+      {
+        "file": "/media/unacleaner/03-md5-engine.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 38.1
+      },
+      {
+        "file": "/media/unacleaner/04-menubar-telemetry.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 35.6
+      }
+    ]
+  },
+  "vaultgenie": {
+    "icon": "/media/vaultgenie/icon.webp",
+    "shots": [
+      {
+        "file": "/media/vaultgenie/01-vault-dashboard.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 70.6
+      },
+      {
+        "file": "/media/vaultgenie/02-totp-radar.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 29.7
+      },
+      {
+        "file": "/media/vaultgenie/03-encrypted-docs.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 30.7
+      },
+      {
+        "file": "/media/vaultgenie/04-ai-finance.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 54.2
+      }
+    ]
+  },
+  "uniloops": {
+    "icon": "/media/uniloops/icon.webp",
+    "shots": [
+      {
+        "file": "/media/uniloops/01-encrypted-bridge.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 57.9
+      },
+      {
+        "file": "/media/uniloops/02-resumable-transfers.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 51.3
+      },
+      {
+        "file": "/media/uniloops/03-smart-clipboard.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 54.8
+      },
+      {
+        "file": "/media/uniloops/04-macro-deck.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 43.0
+      }
+    ]
+  },
+  "notchpilot": {
+    "icon": "/media/notchpilot/icon.webp",
+    "shots": [
+      {
+        "file": "/media/notchpilot/01-expanded-notch-hud.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 59.6
+      },
+      {
+        "file": "/media/notchpilot/02-cpu-monitoring.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 49.3
+      },
+      {
+        "file": "/media/notchpilot/03-ai-agents.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 60.2
+      },
+      {
+        "file": "/media/notchpilot/04-full-analytics.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 47.3
+      }
+    ]
+  },
+  "kip": {
+    "icon": "/media/kip/icon.webp",
+    "shots": [
+      {
+        "file": "/media/kip/01-command-palette.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 57.5
+      },
+      {
+        "file": "/media/kip/02-capture-scroll.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 45.7
+      },
+      {
+        "file": "/media/kip/03-annotation-studio.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 33.4
+      },
+      {
+        "file": "/media/kip/04-vision-ocr.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 50.4
+      }
+    ]
+  },
+  "deskstacks": {
+    "icon": "/media/deskstacks/icon.webp",
+    "shots": [
+      {
+        "file": "/media/deskstacks/01-desktop-stacks.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 11.9
+      },
+      {
+        "file": "/media/deskstacks/02-capsules-dock.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 15.9
+      },
+      {
+        "file": "/media/deskstacks/03-spotlight-hud.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 24.8
+      },
+      {
+        "file": "/media/deskstacks/04-drop-shelf.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 11.4
+      }
+    ]
+  },
+  "polishr": {
+    "icon": "/media/polishr/icon.webp",
+    "shots": [
+      {
+        "file": "/media/polishr/01-studio-3d-dark.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 57.6
+      },
+      {
+        "file": "/media/polishr/02-studio-editorial-light.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 54.9
+      },
+      {
+        "file": "/media/polishr/03-publish-aso-suite.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 63.5
+      },
+      {
+        "file": "/media/polishr/04-export-4k60.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 27.8
+      }
+    ]
+  },
+  "qveil": {
+    "icon": "/media/qveil/icon.webp",
+    "shots": [
+      {
+        "file": "/media/qveil/01-ipad-video-call.webp",
+        "width": 825,
+        "height": 1100,
+        "kb": 14.6
+      },
+      {
+        "file": "/media/qveil/02-ipad-settings-vault.webp",
+        "width": 825,
+        "height": 1100,
+        "kb": 39.4
+      },
+      {
+        "file": "/media/qveil/03-iphone-onboarding.webp",
+        "width": 506,
+        "height": 1100,
+        "kb": 28.0
+      },
+      {
+        "file": "/media/qveil/04-iphone-group-call.webp",
+        "width": 506,
+        "height": 1100,
+        "kb": 17.6
+      }
+    ]
+  },
+  "lexpenal-copilot": {
+    "icon": "/media/lexpenal-copilot/icon.webp",
+    "shots": [
+      {
+        "file": "/media/lexpenal-copilot/01-macos-home.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 40.0
+      },
+      {
+        "file": "/media/lexpenal-copilot/02-macos-ai-center.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 47.8
+      },
+      {
+        "file": "/media/lexpenal-copilot/03-macos-documents.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 37.0
+      },
+      {
+        "file": "/media/lexpenal-copilot/04-macos-cases.webp",
+        "width": 1440,
+        "height": 900,
+        "kb": 25.5
+      }
+    ]
+  },
+  "extractr": {
+    "icon": "/media/extractr/icon.webp",
+    "shots": [
+      {
+        "file": "/media/extractr/01-local-first.webp",
+        "width": 825,
+        "height": 1100,
+        "kb": 19.6
+      },
+      {
+        "file": "/media/extractr/02-scan-import.webp",
+        "width": 825,
+        "height": 1100,
+        "kb": 19.3
+      },
+      {
+        "file": "/media/extractr/03-vision-ocr.webp",
+        "width": 825,
+        "height": 1100,
+        "kb": 19.4
+      },
+      {
+        "file": "/media/extractr/04-large-batches.webp",
+        "width": 825,
+        "height": 1100,
+        "kb": 19.4
+      }
+    ]
+  }
+}

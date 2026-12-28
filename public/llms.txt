@@ -1,0 +1,32 @@
+# NativeCraft Apps — Independent Software Studio (nativecraftapps.com)
+
+> Independent software studio by Rareș-Mihail Cristea crafting fast, local-first, privacy-respecting native apps for macOS, iOS, iPadOS, Windows, and Android.
+
+## Studio Pages
+- [Homepage](https://nativecraftapps.com/): Flagship catalog of 12 native apps (7 live on Apple App Store, direct Gumroad Checkout for Petto Companion desktop/Android, zero tracking).
+- [Pricing & Plans](https://nativecraftapps.com/pricing/): Verified App Store Connect pricing, 3-day free trials, optional one-time Lifetime licenses, and direct Gumroad checkout.
+- [Support, Privacy & Legal Hub](https://nativecraftapps.com/support/): Direct studio emails (`support@`, `hello@`, `privacy@`, `legal@nativecraftapps.com`) and all 11 per-app `@nativecraftapps.com` addresses.
+
+## Live on the Apple App Store (7 Apps)
+- [UnaCleaner](https://nativecraftapps.com/apps/unacleaner/) (`unacleaner@nativecraftapps.com`): Native storage & system optimizer for macOS, iOS & iPadOS ($19.99/yr, $44.99 Lifetime · App Store: https://apps.apple.com/app/id6826772783).
+- [VaultGenie](https://nativecraftapps.com/apps/vaultgenie/) (`vaultgenie@nativecraftapps.com`): Zero-knowledge password vault, FIDO2 passkeys, TOTP & local financial intelligence ($7.99/mo, $59.99/yr, $149.99 Lifetime · App Store: https://apps.apple.com/app/id6821668172).
+- [NotchPilot](https://nativecraftapps.com/apps/notchpilot/) (`notchpilot@nativecraftapps.com`): Hardware command center & Apple Silicon telemetry inside the Mac notch ($7.99 one-time Lifetime · App Store: https://apps.apple.com/app/id6809762077).
+- [Uniloops](https://nativecraftapps.com/apps/uniloops/) (`uniloop@nativecraftapps.com`): End-to-end encrypted local P2P file transfer, two-way folder sync, clipboard bridge & Deck ($4.99/mo, $34.99/yr, $79.99 Lifetime · App Store iOS Live: https://apps.apple.com/app/id6839615198).
+- [Kip — Clipboard & Capture](https://nativecraftapps.com/apps/kip/) (`kip@nativecraftapps.com`): Private clipboard history, scrolling capture studio & on-device Vision OCR ($3.99/mo, $24.99/yr, $49.99 Lifetime · App Store iOS Live: https://apps.apple.com/app/id6852212027).
+- [DeskStacks](https://nativecraftapps.com/apps/deskstacks/) (`deskstacks@nativecraftapps.com`): Floating desktop file stacks, drop shelf & OmniSearch HUD ($19.99/yr, $34.99 Lifetime · App Store macOS Live: https://apps.apple.com/app/id6809901591).
+- [LexPenal Copilot](https://nativecraftapps.com/apps/lexpenal-copilot/) (`lexpenal@nativecraftapps.com`): On-device Romanian criminal defense case analysis & 12-section defense report workspace ($299.99/mo [1,489.99 RON] or $999.99/6 mo [5,999.99 RON] · App Store macOS & iOS Live: https://apps.apple.com/app/id6766702987).
+
+## Featured Direct Releases & Apple Review (3 Apps)
+- [Petto Companion](https://nativecraftapps.com/apps/petto-companion/) (`petto@nativecraftapps.com`): 96 photorealistic 3D desktop & mobile companions, 2,129 clips, 576 3D costumes, 3-Pet Squad & Pomodoro buddy ($2.99/mo, $14.99/yr, $29.99 Lifetime · Direct Gumroad Overlay Checkout live for macOS/Windows/Android, live on Microsoft Store & Google Play, Apple macOS in Review).
+- [Petto Stickers — 3D Pets](https://nativecraftapps.com/apps/petto-stickers/) (`petto@nativecraftapps.com`): 100% Free pack of 30 animated & static 3D stickers for Apple Messages, WhatsApp, Telegram & Signal (Telegram: https://t.me/addstickers/PettoCompanion · WhatsApp: https://nativecraftapps.com/petto-companion/whatsapp-stickers.html).
+- [Polishr](https://nativecraftapps.com/apps/polishr/) (`polishr@nativecraftapps.com`): Native 3D device mockup studio, 4K60 demos & strict 24-bit sRGB App Store screenshot studio ($19.99/mo, $119.99/yr, $249.99 Lifetime · macOS in Apple Review).
+
+## Pre-Release Products (2 Apps)
+- [QVeil](https://nativecraftapps.com/apps/qveil/) (`qveil@nativecraftapps.com`): Post-quantum MLS encrypted messenger with zero phone numbers, Secure Enclave identity & 2-hop oblivious routing (Planned $7.99/mo, $59.99/yr).
+- [Extractr](https://nativecraftapps.com/extractr/) (`extractr@nativecraftapps.com`): Local-first PDFKit/Vision OCR, Office XML parsing & SQLite FTS5 document intelligence studio (Pricing announced at launch).
+
+## Buyer Comparison Guides
+- [UnaCleaner vs CleanMyMac vs DaisyDisk vs OnyX](https://nativecraftapps.com/unacleaner-public/compare.html)
+- [VaultGenie vs 1Password vs Bitwarden vs Strongbox](https://nativecraftapps.com/vaultgenie/compare.html)
+- [NotchPilot vs NotchNook vs Alcove vs Boring.Notch](https://nativecraftapps.com/notchpilot/compare.html)
+- [Uniloops vs AirDrop vs LocalSend vs Syncthing](https://nativecraftapps.com/uniloop/compare.html)

@@ -1,0 +1,318 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { APPS, STUDIO_EMAILS } from '../data/apps';
+
+// 11 unique dedicated app email addresses (Petto Companion & Petto Stickers share petto@)
+const dedicatedAppContacts = APPS.filter((app) => app.slug !== 'petto-stickers');
+---
+
+<BaseLayout
+  title="Support, Privacy & Legal Hub — NativeCraft Apps"
+  description="Direct human support via @nativecraftapps.com addresses for all 12 applications, plus our zero-tracking privacy pledge, GDPR, Apple Standard EULA, and EU GPSR compliance."
+  canonicalPath="/support/"
+  activeNav="support"
+>
+  <section class="support-header container">
+    <div class="crumb-row">
+      <a class="back-link" href="/">← NativeCraft Apps</a>
+    </div>
+    <span class="eyebrow">DIRECT MAKER SUPPORT &amp; COMPLIANCE</span>
+    <h1 class="display-hero">Direct maker support &amp; clear privacy standards.</h1>
+    <p class="lede">
+      Zero automated ticket walls and zero outsourced scripts. Every studio and product address below routes straight to the developer who builds and maintains the apps.
+    </p>
+  </section>
+
+  <!-- 2x2 Studio Contact Cards -->
+  <section class="section-tight container">
+    <div class="studio-email-grid">
+      {STUDIO_EMAILS.map((item) => (
+        <div class:list={['card studio-email-card', { primary: item.primary }]}>
+          <div class="se-head">
+            <h2>{item.title}</h2>
+            {item.primary && <span class="pill pill-live">Primary Support</span>}
+          </div>
+          <p>{item.description}</p>
+          <div class="se-bar">
+            <a class="mono se-addr" href={`mailto:${item.address}`}>{item.address}</a>
+            <div class="se-btns">
+              <button type="button" class="btn btn-secondary btn-sm copy-btn" data-copy={item.address}>Copy</button>
+              <a class="btn btn-primary btn-sm" href={`mailto:${item.address}`}>Email</a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- All 11 Dedicated Per-App @nativecraftapps.com Addresses -->
+  <section class="section container" id="directory">
+    <div class="dir-head">
+      <span class="eyebrow">PER-APP DEDICATED ADDRESSES</span>
+      <h2 class="section-title">Product-specific support directory</h2>
+      <p class="lede">
+        Writing directly to an app’s dedicated address helps route bug reports, receipts, and feature ideas immediately.
+      </p>
+    </div>
+
+    <div class="card dir-card">
+      <div class="dir-grid">
+        {dedicatedAppContacts.map((app) => {
+          const detailUrl = app.slug === 'extractr' ? '/extractr/' : `/apps/${app.slug}/`;
+          return (
+            <div class="dir-row">
+              <div class="dir-app">
+                <img class="app-icon" src={app.icon} alt={`${app.name} icon`} width="40" height="40" loading="lazy" />
+                <div>
+                  <strong>{app.slug === 'petto-companion' ? 'Petto Companion & Stickers' : app.name}</strong>
+                  <a class="mono dir-email" href={`mailto:${app.supportEmail}`}>{app.supportEmail}</a>
+                </div>
+              </div>
+              <div class="dir-actions">
+                <a class="dir-link" href={detailUrl}>App Page</a>
+                <a class="dir-link" href={app.privacyUrl}>Privacy</a>
+                <button type="button" class="btn btn-secondary btn-sm copy-btn" data-copy={app.supportEmail}>Copy</button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy & Legal Trust Cards -->
+  <section class="section-tight container">
+    <div class="trust-grid">
+      <div class="card trust-card" id="privacy">
+        <span class="eyebrow">ZERO-TRACKING PLEDGE</span>
+        <h2>Privacy by architecture, not just policy</h2>
+        <ul>
+          <li><strong>Local-First Storage:</strong> Passwords, passkeys, clipboard items, PDFs, legal dossiers, and desktop companions stay strictly on your own device by default.</li>
+          <li><strong>Zero Third-Party Ad or Analytics SDKs:</strong> No advertising identifiers, no cross-app behavioral profiling, no silent cloud scraping.</li>
+          <li><strong>Explicit Optional Cloud:</strong> When an app offers optional iCloud or Bring-Your-Own-Key (BYOK) AI providers, it remains off unless explicitly enabled by you.</li>
+          <li><strong>Privacy Requests:</strong> Contact <a class="mono" href="mailto:privacy@nativecraftapps.com">privacy@nativecraftapps.com</a> for any GDPR or data-protection inquiry.</li>
+        </ul>
+      </div>
+
+      <div class="card trust-card" id="legal">
+        <span class="eyebrow">LEGAL, EULA &amp; EU GPSR</span>
+        <h2>Regulatory &amp; licensing disclosures</h2>
+        <ul>
+          <li><strong>Publisher &amp; Trader:</strong> NativeCraft Apps — Independent Software Studio, Rareș-Mihail Cristea, Bucharest, Romania (European Union).</li>
+          <li><strong>EU GPSR (Regulation 2023/988) &amp; DSA:</strong> Direct electronic point of contact for authorities and consumers: <a class="mono" href="mailto:legal@nativecraftapps.com">legal@nativecraftapps.com</a>.</li>
+          <li><strong>Apple App Store EULA:</strong> All Apple apps are governed by Apple’s Standard Licensed Application End User License Agreement (<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">View Standard EULA ↗</a>).</li>
+          <li><strong>Direct Purchases:</strong> Direct desktop and Android Lifetime licenses sold through Gumroad Overlay Checkout include instant delivery, invoice receipts, and personal multi-device licensing (up to 3 devices).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var val = btn.getAttribute('data-copy');
+        if (!val || !navigator.clipboard) return;
+        navigator.clipboard.writeText(val).then(function () {
+          var prev = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(function () {
+            btn.textContent = prev;
+          }, 1600);
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .support-header {
+    padding-top: 32px;
+    padding-bottom: 12px;
+  }
+
+  .crumb-row {
+    margin-bottom: 12px;
+  }
+
+  .back-link {
+    display: inline-block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--accent-primary);
+    text-decoration: none;
+  }
+
+  .studio-email-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .studio-email-card {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .studio-email-card.primary {
+    border-color: var(--accent-border);
+  }
+
+  .se-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .studio-email-card h2 {
+    margin: 0;
+    font-size: 19px;
+    letter-spacing: -0.02em;
+  }
+
+  .studio-email-card p {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: 14px;
+  }
+
+  .se-bar {
+    margin-top: auto;
+    padding-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .se-addr {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-primary);
+    text-decoration: none;
+  }
+
+  .se-btns {
+    display: flex;
+    gap: 8px;
+  }
+
+  .dir-head {
+    margin-bottom: 22px;
+  }
+
+  .dir-card {
+    padding: 10px 22px;
+  }
+
+  .dir-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 28px;
+  }
+
+  .dir-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .dir-row:last-child {
+    border-bottom: none;
+  }
+
+  .dir-app {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .dir-app strong {
+    display: block;
+    font-size: 14.5px;
+    line-height: 1.25;
+  }
+
+  .dir-email {
+    display: block;
+    font-size: 12px;
+    color: var(--accent-primary);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .dir-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .dir-link {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    text-decoration: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .dir-link:hover {
+      color: var(--accent-primary);
+    }
+  }
+
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .trust-card {
+    padding: 26px;
+  }
+
+  .trust-card h2 {
+    margin: 8px 0 14px;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+  }
+
+  .trust-card ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--ink-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .trust-card a {
+    color: var(--accent-primary);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  @media (max-width: 920px) {
+    .studio-email-grid,
+    .dir-grid,
+    .trust-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .dir-row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppDetailView from '../components/AppDetailView.astro';
+import { getAppBySlug } from '../data/apps';
+
+const app = getAppBySlug('extractr')!;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: app.name,
+  description: app.overview,
+  applicationCategory: app.schemaCategory,
+  operatingSystem: app.platforms.join(', '),
+  url: 'https://nativecraftapps.com/extractr/',
+  image: `https://nativecraftapps.com${app.screenshots[0].src}`,
+  author: {
+    '@type': 'Organization',
+    name: 'NativeCraft Apps',
+    url: 'https://nativecraftapps.com/',
+  },
+};
+---
+
+<BaseLayout
+  title="Extractr — Local-First PDFKit, Vision OCR & SQLite FTS5 Document Studio | NativeCraft Apps"
+  description={app.overview}
+  canonicalPath="/extractr/"
+  activeNav="apps"
+  ogImage={app.screenshots[0].src}
+  jsonLd={jsonLd}
+>
+  <AppDetailView app={app} />
+</BaseLayout>

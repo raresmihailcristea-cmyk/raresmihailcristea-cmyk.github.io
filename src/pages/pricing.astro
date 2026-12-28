@@ -1,0 +1,499 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { APPS, LIVE_APP_STORE_APPS } from '../data/apps';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      name: 'Pricing & Plans — NativeCraft Apps',
+      url: 'https://nativecraftapps.com/pricing/',
+      description: 'Verified App Store Connect pricing, 3-day free trials, optional lifetime licenses, and direct Gumroad checkout for all 12 NativeCraft Apps.',
+    },
+    {
+      '@type': 'ItemList',
+      name: 'NativeCraft Apps Pricing Catalog',
+      itemListElement: APPS.map((app, i) => ({
+        '@type': 'SoftwareApplication',
+        position: i + 1,
+        name: app.name,
+        applicationCategory: app.schemaCategory,
+        operatingSystem: app.platforms.join(', '),
+        url: `https://nativecraftapps.com${app.slug === 'extractr' ? '/extractr/' : `/apps/${app.slug}/`}`,
+        ...(app.appStoreUrl && app.status === 'live' ? { downloadUrl: app.appStoreUrl } : {}),
+        ...(app.schemaOffers.length > 0
+          ? {
+              offers: app.schemaOffers.map((o) => ({
+                '@type': 'Offer',
+                name: o.name,
+                price: o.price,
+                priceCurrency: o.currency,
+              })),
+            }
+          : {}),
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Pricing & Plans — NativeCraft Apps"
+  description="Verified transparent pricing, 3-day free trials, optional lifetime licenses, and direct Gumroad Overlay Checkout across all 12 NativeCraft Apps."
+  canonicalPath="/pricing/"
+  activeNav="pricing"
+  jsonLd={jsonLd}
+  loadGumroad={true}
+>
+  <section class="pricing-header container">
+    <div class="crumb-row">
+      <a class="back-link" href="/">← NativeCraft Apps</a>
+    </div>
+    <span class="eyebrow">TRANSPARENT PRICING &amp; OWNERSHIP</span>
+    <h1 class="display-hero">Fair plans, 3-day free trials, and optional lifetime licenses.</h1>
+    <p class="lede">
+      Every price below matches our verified live App Store Connect catalog (USD base, automatically converted by Apple to your local currency) plus direct Gumroad Overlay Checkout for desktop and Android where available.
+    </p>
+
+    <div class="trust-pills">
+      <span class="pill pill-live">{LIVE_APP_STORE_APPS.length} Live on App Store</span>
+      <span class="pill pill-free">3-Day Free Trial Standard</span>
+      <span class="pill pill-muted">3-Day Billing Grace Period</span>
+      <span class="pill pill-muted">Optional One-Time Lifetime</span>
+    </div>
+  </section>
+
+  <!-- Direct Checkout Highlight for Petto Companion -->
+  <section class="container direct-banner-wrap">
+    <div class="card direct-banner">
+      <div>
+        <span class="eyebrow">DIRECT CHECKOUT ON NATIVECRAFTAPPS.COM</span>
+        <h2>Petto Companion Lifetime Direct ($29.99 one-time)</h2>
+        <p>
+          Instant Gumroad Overlay Checkout right inside this page for macOS (Notarized Universal DMG), Windows 10/11, and Android APK—valid on up to 3 devices. iPhone &amp; iPad editions remain strictly on the Apple App Store.
+        </p>
+      </div>
+      <div class="direct-btns">
+        <a
+          class="btn btn-primary btn-sm"
+          href="https://rarescristea6.gumroad.com/l/petto-companion-macos"
+          data-gumroad-overlay-checkout="true"
+        >
+          macOS ($29.99)
+        </a>
+        <a
+          class="btn btn-secondary btn-sm"
+          href="https://rarescristea6.gumroad.com/l/petto-companion-windows"
+          data-gumroad-overlay-checkout="true"
+        >
+          Windows ($29.99)
+        </a>
+        <a
+          class="btn btn-secondary btn-sm"
+          href="https://rarescristea6.gumroad.com/l/petto-companion-android"
+          data-gumroad-overlay-checkout="true"
+        >
+          Android ($29.99)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filterable Verified Pricing Matrix -->
+  <section class="section-tight container">
+    <div class="pricing-filters" role="group" aria-label="Filter pricing table">
+      <button type="button" class="pf-pill active" data-filter="all">All Products (12)</button>
+      <button type="button" class="pf-pill" data-filter="live">Live on App Store ({LIVE_APP_STORE_APPS.length})</button>
+      <button type="button" class="pf-pill" data-filter="lifetime">Lifetime Available</button>
+      <button type="button" class="pf-pill" data-filter="free">100% Free</button>
+    </div>
+
+    <div class="card table-card">
+      <div class="table-scroll">
+        <table class="pricing-table tabular">
+          <thead>
+            <tr>
+              <th>Application</th>
+              <th>Status &amp; Platforms</th>
+              <th>Monthly</th>
+              <th>Annual / Term</th>
+              <th>Lifetime</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {APPS.map((app) => {
+              const detailUrl = app.slug === 'extractr' ? '/extractr/' : `/apps/${app.slug}/`;
+              const statusClass = app.isFree
+                ? 'pill-free'
+                : app.status === 'live'
+                  ? 'pill-live'
+                  : app.status === 'review'
+                    ? 'pill-review'
+                    : 'pill-muted';
+              return (
+                <tr
+                  data-status={app.status}
+                  data-lifetime={String(app.hasLifetime)}
+                  data-free={String(Boolean(app.isFree))}
+                >
+                  <td>
+                    <a class="tbl-app" href={detailUrl}>
+                      <img class="app-icon" src={app.icon} alt="" width="38" height="38" loading="lazy" />
+                      <div>
+                        <strong>{app.name}</strong>
+                        <span>{app.categoryLabel} · {app.trialLabel}</span>
+                      </div>
+                    </a>
+                  </td>
+                  <td>
+                    <span class={`pill ${statusClass}`}>{app.statusBadge}</span>
+                    <div class="tbl-os mono">{app.platforms.join(' · ')}</div>
+                  </td>
+                  <td class="mono price-cell">{app.pricingTable.monthly}</td>
+                  <td class="mono price-cell">
+                    {app.pricingTable.annualOrTerm}
+                    {app.slug === 'lexpenal-copilot' && (
+                      <span class="sub-currency">1,489.99 / 5,999.99 RON</span>
+                    )}
+                  </td>
+                  <td class="mono price-cell strong-price">{app.pricingTable.lifetime}</td>
+                  <td>
+                    <div class="tbl-actions">
+                      {app.status === 'live' && app.appStoreUrl ? (
+                        <a
+                          class="btn btn-primary btn-sm"
+                          href={app.appStoreUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          App Store ↗
+                        </a>
+                      ) : app.slug === 'petto-companion' ? (
+                        <a
+                          class="btn btn-primary btn-sm"
+                          href="https://rarescristea6.gumroad.com/l/petto-companion-macos"
+                          data-gumroad-overlay-checkout="true"
+                        >
+                          Buy Direct
+                        </a>
+                      ) : (
+                        <a class="btn btn-secondary btn-sm" href={detailUrl}>Details →</a>
+                      )}
+                      <a class="tbl-detail-link" href={detailUrl}>Screenshots</a>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-footnote mono">
+      * QVeil pricing reflects planned launch tiers configured in StoreKit; Extractr final tiers will be confirmed upon public App Store release.
+    </p>
+  </section>
+
+  <!-- 2-Column Billing, Ownership & Compliance Notes -->
+  <section class="section-tight container">
+    <div class="notes-grid">
+      <div class="card note-card">
+        <span class="eyebrow">STOREKIT 2 &amp; DIRECT LICENSING</span>
+        <h3>Transparent ownership without hidden lock-in</h3>
+        <ul>
+          <li><strong>3-Day Free Trial &amp; Billing Grace Period:</strong> Paid apps default to a 3-day free trial and 3-day Apple Billing Grace Period on renewals so you never lose access over a transient card hiccup.</li>
+          <li><strong>Lifetime Purchases:</strong> One-time non-consumable App Store licenses restore automatically on all Apple devices signed in to your Apple Account. Direct Gumroad desktop/Android licenses cover up to 3 personal devices.</li>
+          <li><strong>Cancel Anytime:</strong> Auto-renewable subscriptions are managed directly in Apple System Settings / App Store Subscriptions at least 24 hours before renewal.</li>
+        </ul>
+      </div>
+
+      <div class="card note-card">
+        <span class="eyebrow">EULA, PRIVACY &amp; EU GPSR</span>
+        <h3>Consumer rights &amp; direct maker support</h3>
+        <ul>
+          <li><strong>Terms of Use:</strong> All Apple App Store apps follow the Standard Apple Licensed Application End User License Agreement (<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple Standard EULA ↗</a>).</li>
+          <li><strong>EU Consumer Protection:</strong> Published from Bucharest, Romania (EU) in full compliance with GDPR and EU General Product Safety Regulation (2023/988).</li>
+          <li><strong>Receipt or Billing Help:</strong> Email <a class="mono" href="mailto:support@nativecraftapps.com">support@nativecraftapps.com</a> directly for fast assistance.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var pills = Array.prototype.slice.call(document.querySelectorAll('.pf-pill'));
+    var rows = Array.prototype.slice.call(document.querySelectorAll('.pricing-table tbody tr'));
+
+    pills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        var mode = pill.getAttribute('data-filter') || 'all';
+        pills.forEach(function (p) {
+          p.classList.toggle('active', p === pill);
+        });
+        rows.forEach(function (row) {
+          var status = row.getAttribute('data-status');
+          var lifetime = row.getAttribute('data-lifetime') === 'true';
+          var free = row.getAttribute('data-free') === 'true';
+          var show =
+            mode === 'all' ||
+            (mode === 'live' && status === 'live') ||
+            (mode === 'lifetime' && lifetime) ||
+            (mode === 'free' && free);
+          row.hidden = !show;
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .pricing-header {
+    padding-top: 32px;
+    padding-bottom: 12px;
+  }
+
+  .crumb-row {
+    margin-bottom: 12px;
+  }
+
+  .back-link {
+    display: inline-block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--accent-primary);
+    text-decoration: none;
+  }
+
+  .trust-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+  }
+
+  .direct-banner-wrap {
+    margin-top: 24px;
+  }
+
+  .direct-banner {
+    padding: 24px 26px;
+    border-color: var(--accent-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .direct-banner h2 {
+    margin: 6px 0 6px;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+
+  .direct-banner p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-secondary);
+    max-width: 60ch;
+  }
+
+  .direct-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pricing-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .pf-pill {
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-surface);
+    color: var(--ink-secondary);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .pf-pill.active {
+    background: var(--accent-primary);
+    color: var(--accent-ink);
+    border-color: transparent;
+  }
+
+  .table-card {
+    overflow: hidden;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+  }
+
+  .pricing-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .pricing-table th {
+    text-align: left;
+    padding: 14px 12px;
+    background: var(--bg-canvas);
+    border-bottom: 1px solid var(--border-hairline);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-tertiary);
+    white-space: nowrap;
+  }
+
+  .pricing-table th:first-child,
+  .pricing-table td:first-child {
+    padding-left: 16px;
+  }
+
+  .pricing-table th:last-child,
+  .pricing-table td:last-child {
+    padding-right: 16px;
+  }
+
+  .pricing-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border-hairline);
+    vertical-align: middle;
+  }
+
+  .pricing-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .pricing-table tbody tr[hidden] {
+    display: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pricing-table tbody tr:hover {
+      background: var(--accent-soft);
+    }
+  }
+
+  .tbl-app {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    min-width: 180px;
+  }
+
+  .tbl-app strong {
+    display: block;
+    font-size: 14.5px;
+    color: var(--ink-primary);
+    line-height: 1.25;
+  }
+
+  .tbl-app span {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-tertiary);
+  }
+
+  .tbl-os {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--ink-tertiary);
+    max-width: 20ch;
+    line-height: 1.35;
+  }
+
+  .price-cell {
+    font-size: 13px;
+    white-space: nowrap;
+    color: var(--ink-secondary);
+  }
+
+  .strong-price {
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .sub-currency {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--ink-tertiary);
+  }
+
+  .tbl-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .tbl-detail-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent-primary);
+    text-decoration: none;
+  }
+
+  .table-footnote {
+    margin: 12px 4px 0;
+    font-size: 11.5px;
+    color: var(--ink-tertiary);
+  }
+
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .note-card {
+    padding: 26px;
+  }
+
+  .note-card h3 {
+    margin: 8px 0 12px;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+
+  .note-card ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--ink-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .note-card a {
+    color: var(--accent-primary);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  @media (max-width: 820px) {
+    .notes-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pf-pill {
+      min-height: 44px;
+    }
+  }
+</style>

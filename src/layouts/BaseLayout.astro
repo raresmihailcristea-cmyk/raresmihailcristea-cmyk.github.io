@@ -1,0 +1,82 @@
+---
+import '@fontsource/geist/400.css';
+import '@fontsource/geist/500.css';
+import '@fontsource/geist/600.css';
+import '@fontsource/geist/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/600.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  activeNav?: 'home' | 'pricing' | 'support' | 'apps';
+  ogImage?: string;
+  jsonLd?: Record<string, unknown>;
+  loadGumroad?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = '/',
+  activeNav = 'home',
+  ogImage = '/media/petto-companion/01-studio-light.webp',
+  jsonLd,
+  loadGumroad = false,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, 'https://nativecraftapps.com').toString();
+const ogImageUrl = new URL(ogImage, 'https://nativecraftapps.com').toString();
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#F4F6F5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0D1217" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:site_name" content="NativeCraft Apps" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('nc-theme');
+          var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {loadGumroad && <script is:inline src="https://gumroad.com/js/gumroad.js" defer />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <Navbar activeNav={activeNav} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

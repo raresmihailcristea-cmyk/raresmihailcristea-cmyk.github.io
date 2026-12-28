@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AppDetailView from '../../components/AppDetailView.astro';
+import { APPS, type AppProduct } from '../../data/apps';
+
+export function getStaticPaths() {
+  return APPS.map((app) => ({
+    params: { slug: app.slug },
+    props: { app },
+  }));
+}
+
+interface Props {
+  app: AppProduct;
+}
+
+const { app } = Astro.props;
+const canonicalPath = app.slug === 'extractr' ? '/extractr/' : `/apps/${app.slug}/`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: app.name,
+  description: app.overview,
+  applicationCategory: app.schemaCategory,
+  operatingSystem: app.platforms.join(', '),
+  url: `https://nativecraftapps.com${canonicalPath}`,
+  image: `https://nativecraftapps.com${app.screenshots[0]?.src ?? app.icon}`,
+  author: {
+    '@type': 'Organization',
+    name: 'NativeCraft Apps',
+    url: 'https://nativecraftapps.com/',
+  },
+  ...(app.appStoreUrl && app.status === 'live' ? { downloadUrl: app.appStoreUrl } : {}),
+  ...(app.schemaOffers.length > 0
+    ? {
+        offers: app.schemaOffers.map((o) => ({
+          '@type': 'Offer',
+          name: o.name,
+          price: o.price,
+          priceCurrency: o.currency,
+        })),
+      }
+    : {}),
+};
+---
+
+<BaseLayout
+  title={`${app.name} — NativeCraft Apps`}
+  description={`${app.tagline} ${app.pricingSummary}. ${app.statusDetail}.`}
+  canonicalPath={canonicalPath}
+  activeNav="apps"
+  ogImage={app.screenshots[0]?.src ?? app.icon}
+  jsonLd={jsonLd}
+  loadGumroad={Boolean(app.directCheckouts && app.directCheckouts.length > 0)}
+>
+  <AppDetailView app={app} />
+</BaseLayout>

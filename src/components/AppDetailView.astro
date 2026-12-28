@@ -1,0 +1,1106 @@
+---
+import { APPS, type AppProduct } from '../data/apps';
+
+interface Props {
+  app: AppProduct;
+}
+
+const { app } = Astro.props;
+const heroShot = app.screenshots[0];
+const isPortraitHero = heroShot?.orientation === 'portrait';
+const siblings = APPS.filter((item) => item.slug !== app.slug)
+  .sort((a, b) => (a.category === app.category ? -1 : 1) - (b.category === app.category ? -1 : 1))
+  .slice(0, 3);
+const primaryStore = app.storeLinks.find((l) => l.primary) ?? app.storeLinks[0];
+const statusClass =
+  app.isFree ? 'pill-free' : app.status === 'live' ? 'pill-live' : app.status === 'review' ? 'pill-review' : 'pill-muted';
+---
+
+<article class="app-detail" style={`--app-accent: ${app.accent};`}>
+  <!-- Breadcrumb & Sub-header -->
+  <div class="container subbar">
+    <a class="back-link" href="/#apps">← All NativeCraft Apps</a>
+    <div class="subbar-meta">
+      <span class={`pill ${statusClass}`}>{app.statusBadge}</span>
+      <a class="mono email-chip" href={`mailto:${app.supportEmail}`}>{app.supportEmail}</a>
+    </div>
+  </div>
+
+  <!-- Asymmetric Product Hero -->
+  <section class="container hero-grid">
+    <div class="hero-copy">
+      <div class="hero-identity">
+        <img
+          class="app-icon"
+          src={app.icon}
+          alt={`${app.name} application icon`}
+          width="72"
+          height="72"
+        />
+        <div>
+          <span class="eyebrow">
+            <span class="accent-dot" aria-hidden="true"></span>
+            {app.categoryLabel}
+          </span>
+          <div class="os-row">
+            {app.platforms.map((os) => (
+              <span class="os-tag mono">{os}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <h1 class="display-hero">{app.name}</h1>
+      <p class="hero-tagline">{app.tagline}</p>
+      <p class="lede">{app.overview}</p>
+
+      <div class="hero-cta-row">
+        {app.directCheckouts && app.directCheckouts.length > 0 && app.slug === 'petto-companion' ? (
+          <>
+            <a class="btn btn-primary" href="#direct-checkout">
+              Direct Lifetime Checkout ($29.99) ↓
+            </a>
+            <a class="btn btn-secondary" href="#stores">Official Stores</a>
+          </>
+        ) : primaryStore ? (
+          <>
+            <a
+              class="btn btn-primary"
+              href={primaryStore.url}
+              target={primaryStore.url.startsWith('http') ? '_blank' : undefined}
+              rel={primaryStore.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+            >
+              {primaryStore.label} {primaryStore.url.startsWith('http') ? '↗' : ''}
+            </a>
+            <a class="btn btn-secondary" href="#screenshots">View Screenshots</a>
+          </>
+        ) : null}
+
+        {app.compareUrl && (
+          <a class="btn btn-ghost" href={app.compareUrl}>Comparison Guide →</a>
+        )}
+      </div>
+
+      <div class="hero-micro mono tabular">
+        <span class="micro-chip">{app.pricingSummary}</span>
+        <span class="micro-chip">{app.trialLabel}</span>
+        <span class="micro-chip">{app.statusDetail}</span>
+      </div>
+    </div>
+
+    {heroShot && (
+      <div class:list={['stage-recessed stage-dots hero-stage', { 'hero-stage-portrait': isPortraitHero }]}>
+        <button
+          type="button"
+          class="shot-trigger"
+          data-lightbox-index="0"
+          aria-label={`Inspect ${heroShot.title} full size`}
+        >
+          <img
+            src={heroShot.src}
+            alt={`${app.name} — ${heroShot.title}`}
+            width={heroShot.width}
+            height={heroShot.height}
+            class:list={['hero-shot-img', { portrait: isPortraitHero }]}
+            loading="eager"
+          />
+        </button>
+        <div class="stage-caption">
+          <span class="mono">{heroShot.title}</span>
+          <span class="zoom-hint mono">Click to expand ⤢</span>
+        </div>
+      </div>
+    )}
+  </section>
+
+  <!-- Direct Gumroad Overlay Checkout Strip (Petto Companion & Petto Stickers Creator Emotes) -->
+  {app.directCheckouts && app.directCheckouts.length > 0 && (
+    <section class="section-tight" id="direct-checkout">
+      <div class="container">
+        <div class="checkout-panel card">
+          <div class="checkout-head">
+            <div>
+              <span class="eyebrow">INSTANT OVERLAY CHECKOUT · NATIVECRAFTAPPS.COM</span>
+              <h2 class="section-title">
+                {app.slug === 'petto-companion'
+                  ? 'Buy Direct Lifetime on nativecraftapps.com'
+                  : 'Optional Commercial Creator Emotes Bundle'}
+              </h2>
+              <p class="lede">
+                {app.slug === 'petto-companion'
+                  ? 'Instant in-page Gumroad Overlay Checkout for macOS (Notarized Universal DMG), Windows 10/11, and Android APK—one-time payment, up to 3 devices. iPhone & iPad editions remain exclusively on the Apple App Store.'
+                  : 'All 30 messaging stickers above are 100% free forever. Need 48 commercial transparent animated & static files for Twitch, Discord, or Slack? Check out right here.'}
+              </p>
+            </div>
+            <span class="pill pill-live">Overlay Checkout Ready</span>
+          </div>
+
+          <div class="checkout-grid">
+            {app.directCheckouts.map((item) => (
+              <a
+                class="checkout-card card-interactive"
+                href={item.url}
+                data-gumroad-overlay-checkout="true"
+              >
+                <div class="checkout-top">
+                  <span class="mono checkout-platform">{item.platform}</span>
+                  <span class="checkout-price mono tabular">{item.price}</span>
+                </div>
+                <strong class="checkout-label">{item.label}</strong>
+                <span class="checkout-sub">{item.sublabel}</span>
+                <span class="checkout-action">Open Instant Checkout →</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Real Screenshots Gallery -->
+  <section class="section" id="screenshots">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">REAL PRODUCT SCREENSHOTS</span>
+        <h2 class="section-title">Inside {app.name}</h2>
+        <p class="lede">
+          Captured directly from real {app.shortName} builds—click any frame to inspect full-resolution UI details.
+        </p>
+      </div>
+
+      <div class:list={['gallery-grid', { 'gallery-portrait': app.screenshots.every((s) => s.orientation === 'portrait') }]}>
+        {app.screenshots.map((shot, idx) => (
+          <figure class="shot-card card card-interactive">
+            <button
+              type="button"
+              class:list={['shot-frame', { 'shot-frame-portrait': shot.orientation === 'portrait' }]}
+              data-lightbox-index={idx}
+              aria-label={`Expand screenshot: ${shot.title}`}
+            >
+              <img
+                src={shot.src}
+                alt={`${app.name} screenshot — ${shot.title}`}
+                width={shot.width}
+                height={shot.height}
+                loading={idx === 0 ? 'eager' : 'lazy'}
+              />
+            </button>
+            <figcaption class="shot-meta">
+              <h3>{shot.title}</h3>
+              <p>{shot.caption}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Asymmetric 60/40 Feature Presentation Bento -->
+  <section class="section-tight" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">CAPABILITIES &amp; WORKFLOW</span>
+        <h2 class="section-title">What {app.shortName} is engineered to do</h2>
+      </div>
+
+      <div class="bento-features">
+        {app.features.map((feat) => (
+          <div class:list={['card feature-card', feat.span === 'wide' ? 'span-wide' : 'span-narrow']}>
+            <span class="eyebrow">{feat.eyebrow}</span>
+            <h3>{feat.title}</h3>
+            <p>{feat.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture & Privacy Specs -->
+  <section class="section-tight" id="architecture">
+    <div class="container">
+      <div class="arch-panel card">
+        <div class="arch-head">
+          <div>
+            <span class="eyebrow">ARCHITECTURE &amp; PRIVACY PROOF</span>
+            <h2 class="section-title">Native engineering, zero tracking</h2>
+          </div>
+          <a class="btn btn-secondary btn-sm" href={app.privacyUrl}>Read Privacy Policy →</a>
+        </div>
+        <dl class="arch-grid">
+          {app.architecture.map((spec) => (
+            <div class="arch-item">
+              <dt class="mono">{spec.label}</dt>
+              <dd>{spec.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transparent Pricing & Stores -->
+  <section class="section" id="stores">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">TRANSPARENT PRICING &amp; PLATFORMS</span>
+        <h2 class="section-title">Plans, trials &amp; verified downloads</h2>
+        <p class="lede">
+          All Apple purchases run securely through StoreKit 2 with standard Apple EULA and automatic local-currency conversion.
+        </p>
+      </div>
+
+      <div class:list={['tiers-grid', `tiers-${app.pricingTiers.length}`]}>
+        {app.pricingTiers.map((tier) => (
+          <div class:list={['card tier-card', { 'tier-recommended': tier.recommended }]}>
+            <div class="tier-top">
+              <span class="tier-name">{tier.name}</span>
+              {tier.recommended && <span class="pill tier-badge">Recommended</span>}
+            </div>
+            <div class="tier-price tabular">{tier.price}</div>
+            <div class="tier-cadence mono">{tier.cadence}</div>
+            {tier.note && <p class="tier-note">{tier.note}</p>}
+          </div>
+        ))}
+      </div>
+
+      {app.storeLinks.length > 0 && (
+        <div class="stores-bar card">
+          <div class="stores-info">
+            <h3>Official Distribution Channels</h3>
+            <p class="mono">{app.statusDetail}</p>
+          </div>
+          <div class="stores-buttons">
+            {app.storeLinks.map((link) => (
+              <a
+                class:list={['btn btn-sm', link.primary ? 'btn-primary' : 'btn-secondary']}
+                href={link.url}
+                target={link.url.startsWith('http') ? '_blank' : undefined}
+                rel={link.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+              >
+                {link.label} {link.url.startsWith('http') ? '↗' : ''}
+              </a>
+            ))}
+            {app.extraUrl && (
+              <a class="btn btn-sm btn-ghost" href={app.extraUrl.url}>{app.extraUrl.label} →</a>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- FAQ & Direct Support -->
+  <section class="section-tight" id="faq">
+    <div class="container faq-layout">
+      <div>
+        <span class="eyebrow">QUESTIONS &amp; ANSWERS</span>
+        <h2 class="section-title">Direct answers</h2>
+        <div class="support-box card">
+          <span class="eyebrow">DEDICATED APP SUPPORT</span>
+          <p>Questions about {app.shortName}, receipts, or feature requests go straight to the developer.</p>
+          <div class="support-email-row">
+            <a class="mono support-addr" href={`mailto:${app.supportEmail}`}>{app.supportEmail}</a>
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm copy-email-btn"
+              data-copy={app.supportEmail}
+            >
+              Copy
+            </button>
+          </div>
+          <div class="support-links">
+            <a href={app.privacyUrl}>Privacy Policy</a>
+            {app.legacySiteUrl && <a href={app.legacySiteUrl}>Standalone Product Docs</a>}
+            {app.compareUrl && <a href={app.compareUrl}>Comparison Guide</a>}
+            <a href="/support/">All Studio Contacts</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        {app.faq.map((item) => (
+          <details class="card faq-item">
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Cross-Discovery Strip -->
+  <section class="section-tight">
+    <div class="container">
+      <div class="more-head">
+        <h2 class="more-title">More from NativeCraft Apps</h2>
+        <a class="btn btn-ghost btn-sm" href="/#apps">Browse all 12 →</a>
+      </div>
+      <div class="more-grid">
+        {siblings.map((sib) => (
+          <a class="card card-interactive more-card" href={sib.slug === 'extractr' ? '/extractr/' : `/apps/${sib.slug}/`}>
+            <img class="app-icon" src={sib.icon} alt={`${sib.name} icon`} width="44" height="44" loading="lazy" />
+            <div>
+              <strong>{sib.shortName}</strong>
+              <p>{sib.summary}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</article>
+
+<!-- Zero-dependency Screenshot Lightbox -->
+<dialog class="lightbox" id="shot-lightbox" aria-label="Screenshot viewer">
+  <div class="lightbox-bar">
+    <span class="mono" id="lightbox-title"></span>
+    <div class="lightbox-controls">
+      <button type="button" class="btn btn-secondary btn-sm" id="lb-prev" aria-label="Previous screenshot">← Prev</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="lb-next" aria-label="Next screenshot">Next →</button>
+      <button type="button" class="btn btn-primary btn-sm" id="lb-close" aria-label="Close screenshot">Close ✕</button>
+    </div>
+  </div>
+  <div class="lightbox-stage">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+  <p class="lightbox-caption" id="lightbox-caption"></p>
+</dialog>
+
+<script is:inline define:vars={{ shots: app.screenshots }}>
+  (function () {
+    var dlg = document.getElementById('shot-lightbox');
+    var img = document.getElementById('lightbox-img');
+    var titleEl = document.getElementById('lightbox-title');
+    var capEl = document.getElementById('lightbox-caption');
+    var idx = 0;
+
+    function render(i) {
+      idx = (i + shots.length) % shots.length;
+      var s = shots[idx];
+      if (!s || !img) return;
+      img.src = s.src;
+      img.alt = s.title;
+      if (titleEl) titleEl.textContent = (idx + 1) + ' / ' + shots.length + ' · ' + s.title;
+      if (capEl) capEl.textContent = s.caption;
+    }
+
+    document.querySelectorAll('[data-lightbox-index]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var i = Number(btn.getAttribute('data-lightbox-index') || 0);
+        render(i);
+        if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
+      });
+    });
+
+    var prev = document.getElementById('lb-prev');
+    var next = document.getElementById('lb-next');
+    var close = document.getElementById('lb-close');
+    if (prev) prev.addEventListener('click', function () { render(idx - 1); });
+    if (next) next.addEventListener('click', function () { render(idx + 1); });
+    if (close) close.addEventListener('click', function () { if (dlg) dlg.close(); });
+    if (dlg) {
+      dlg.addEventListener('click', function (e) {
+        if (e.target === dlg) dlg.close();
+      });
+      dlg.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') render(idx + 1);
+        if (e.key === 'ArrowLeft') render(idx - 1);
+      });
+    }
+
+    document.querySelectorAll('.copy-email-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var val = btn.getAttribute('data-copy');
+        if (!val || !navigator.clipboard) return;
+        navigator.clipboard.writeText(val).then(function () {
+          var old = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(function () { btn.textContent = old; }, 1600);
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .subbar {
+    padding-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .back-link {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--accent-primary);
+    text-decoration: none;
+  }
+
+  .subbar-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .email-chip {
+    font-size: 12px;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .hero-grid {
+    padding-top: 28px;
+    padding-bottom: 36px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 36px;
+    align-items: center;
+  }
+
+  .hero-copy,
+  .hero-stage {
+    min-width: 0;
+  }
+
+  .hero-identity {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .accent-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--app-accent, var(--accent-primary));
+    display: inline-block;
+  }
+
+  .os-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .os-tag {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-recessed);
+    color: var(--ink-secondary);
+  }
+
+  .hero-tagline {
+    margin: 0 0 12px;
+    font-size: clamp(18px, 1.8vw, 22px);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.32;
+    color: var(--ink-primary);
+    max-width: 44ch;
+  }
+
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .hero-micro {
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--ink-secondary);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .micro-chip {
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .hero-stage {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero-stage-portrait {
+    align-items: center;
+  }
+
+  .shot-trigger {
+    position: relative;
+    z-index: 1;
+    border: none;
+    padding: 0;
+    background: transparent;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-shot-img {
+    width: 100%;
+    border-radius: var(--radius-inner);
+    border: 1px solid var(--border-hairline);
+    box-shadow: 0 12px 30px rgba(14, 21, 27, 0.14);
+  }
+
+  .hero-shot-img.portrait {
+    max-height: 460px;
+    width: auto;
+  }
+
+  .stage-caption {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--ink-secondary);
+  }
+
+  .zoom-hint {
+    color: var(--accent-primary);
+    white-space: nowrap;
+  }
+
+  /* Direct Gumroad Overlay Checkout Panel */
+  .checkout-panel {
+    padding: 28px;
+    border-color: var(--accent-border);
+  }
+
+  .checkout-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+
+  .checkout-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .checkout-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px;
+    border-radius: 16px;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+    text-decoration: none;
+  }
+
+  .checkout-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .checkout-platform {
+    font-size: 11.5px;
+    color: var(--ink-secondary);
+  }
+
+  .checkout-price {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent-primary);
+  }
+
+  .checkout-label {
+    font-size: 16px;
+    letter-spacing: -0.015em;
+    color: var(--ink-primary);
+  }
+
+  .checkout-sub {
+    font-size: 13px;
+    color: var(--ink-secondary);
+  }
+
+  .checkout-action {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-primary);
+  }
+
+  /* Screenshots Gallery */
+  .section-head {
+    margin-bottom: 28px;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .gallery-portrait {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .shot-card {
+    margin: 0;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .shot-frame {
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-inner);
+    background: var(--bg-recessed);
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .shot-frame-portrait {
+    padding: 12px;
+  }
+
+  .shot-frame-portrait img {
+    max-height: 360px;
+    width: auto;
+    border-radius: 10px;
+  }
+
+  .shot-meta h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+  }
+
+  .shot-meta p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+  }
+
+  /* Asymmetric 60/40 Bento */
+  .bento-features {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+  }
+
+  .feature-card {
+    padding: 26px;
+  }
+
+  .span-wide {
+    grid-column: span 7;
+  }
+
+  .span-narrow {
+    grid-column: span 5;
+  }
+
+  .feature-card h3 {
+    margin: 10px 0 8px;
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .feature-card p {
+    margin: 0;
+    color: var(--ink-secondary);
+    max-width: 56ch;
+  }
+
+  /* Architecture Proof */
+  .arch-panel {
+    padding: 28px;
+  }
+
+  .arch-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+
+  .arch-grid {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .arch-item {
+    padding: 16px;
+    border-radius: var(--radius-inner);
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .arch-item dt {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-tertiary);
+    margin-bottom: 6px;
+  }
+
+  .arch-item dd {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-primary);
+    line-height: 1.4;
+  }
+
+  /* Pricing Tiers */
+  .tiers-grid {
+    display: grid;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+
+  .tiers-1 {
+    grid-template-columns: minmax(280px, 460px);
+  }
+
+  .tiers-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tiers-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .tier-card {
+    padding: 24px;
+  }
+
+  .tier-recommended {
+    background: linear-gradient(135deg, var(--hero-inverted-start), var(--hero-inverted-end));
+    color: #ffffff;
+    border-color: transparent;
+  }
+
+  .tier-recommended .tier-cadence,
+  .tier-recommended .tier-note {
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .tier-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .tier-name {
+    font-size: 15px;
+    font-weight: 650;
+  }
+
+  .tier-badge {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+  }
+
+  .tier-price {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .tier-cadence {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--ink-tertiary);
+  }
+
+  .tier-note {
+    margin: 14px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+  }
+
+  .stores-bar {
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .stores-info h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+  }
+
+  .stores-info p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--ink-tertiary);
+  }
+
+  .stores-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* FAQ & Support */
+  .faq-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .support-box {
+    margin-top: 18px;
+    padding: 22px;
+  }
+
+  .support-box p {
+    margin: 8px 0 14px;
+    font-size: 14px;
+    color: var(--ink-secondary);
+  }
+
+  .support-email-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px 8px 14px;
+    border-radius: 12px;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .support-addr {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent-primary);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .support-links {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    font-size: 13px;
+  }
+
+  .support-links a {
+    color: var(--ink-secondary);
+    text-decoration: none;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .faq-item {
+    padding: 18px 22px;
+  }
+
+  .faq-item summary {
+    cursor: pointer;
+    font-weight: 650;
+    font-size: 15.5px;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .faq-item summary::after {
+    content: '+';
+    font-family: var(--font-mono);
+    color: var(--accent-primary);
+    font-size: 18px;
+  }
+
+  .faq-item[open] summary::after {
+    content: '−';
+  }
+
+  .faq-item p {
+    margin: 12px 0 0;
+    color: var(--ink-secondary);
+    max-width: 60ch;
+  }
+
+  /* Siblings */
+  .more-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .more-title {
+    margin: 0;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+
+  .more-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .more-card {
+    padding: 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    text-decoration: none;
+  }
+
+  .more-card strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  .more-card p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    width: min(1120px, 94vw);
+    max-height: 92dvh;
+    padding: 18px;
+    border-radius: var(--radius-outer);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+  }
+
+  .lightbox::backdrop {
+    background: rgba(13, 18, 23, 0.78);
+    backdrop-filter: blur(6px);
+  }
+
+  .lightbox-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    font-size: 12.5px;
+  }
+
+  .lightbox-controls {
+    display: flex;
+    gap: 8px;
+  }
+
+  .lightbox-stage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-recessed);
+    border-radius: var(--radius-inner);
+    padding: 10px;
+    max-height: 70dvh;
+    overflow: hidden;
+  }
+
+  .lightbox-stage img {
+    max-height: 67dvh;
+    width: auto;
+    border-radius: 8px;
+  }
+
+  .lightbox-caption {
+    margin: 12px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+  }
+
+  @media (max-width: 980px) {
+    .hero-grid,
+    .faq-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .gallery-portrait {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .span-wide,
+    .span-narrow {
+      grid-column: span 12;
+    }
+
+    .arch-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tiers-3,
+    .more-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .gallery-grid,
+    .gallery-portrait,
+    .arch-grid,
+    .tiers-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
