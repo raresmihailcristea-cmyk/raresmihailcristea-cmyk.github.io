@@ -13,6 +13,7 @@
 | **VISUAL_DENSITY** | `4 / 10` | Airy museum-gallery pacing so 11+ diverse apps breathe cleanly and scale effortlessly to 25+ apps |
 | **Default Register** | **Light Mode Editorial (`#F4F6F5`) + Auto/Manual Dark Mode Toggle (`#0D1217`)** | Confirmed flagship studio register (calm authority, zero visual fatigue, instant theme toggle) |
 | **Locked Stack** | **Astro** (static output via GitHub Actions → GitHub Pages `nativecraftapps.com`) | Zero-JS-by-default speed, 100/100 Lighthouse, TypeScript/JSON catalog ready for 25+ apps, preserves all `/<app>/` sub-sites with HTTPS & 301 redirects |
+| **Official Brand Mark** | **Silicon Prism Forge (`1B · Petrol & Warm Forge Amber`)** | Anodized Deep Petrol squircle (`#1B616E → #0E3640 → #071A21`) with Warm Alabaster top facet (`#FFFDF9`), Brushed Cool Titanium left facet (`#859FA9 → #4A6672`), Petrol Glass right facet (`#66CCD9 → #124E5B`), and Molten Forge Amber core (`#FFF1C9 → #F5A448 → #C84B2E`). Master assets in `public/brand/` and `public/favicon.svg`. |
 
 ---
 

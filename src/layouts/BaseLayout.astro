@@ -26,7 +26,7 @@ const {
   description,
   canonicalPath = '/',
   activeNav = 'home',
-  ogImage = '/media/petto-companion/01-studio-light.webp',
+  ogImage = '/brand/og-nativecraft-studio.png',
   jsonLd,
   loadGumroad = false,
 } = Astro.props;
@@ -44,6 +44,8 @@ const ogImageUrl = new URL(ogImage, 'https://nativecraftapps.com').toString();
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#F4F6F5" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0D1217" media="(prefers-color-scheme: dark)" />
 

@@ -1,0 +1,62 @@
+---
+interface Props {
+  size?: number;
+  uid?: string;
+}
+
+const { size = 30, uid = 'nc' } = Astro.props;
+---
+
+<svg
+  class="brand-mark"
+  width={size}
+  height={size}
+  viewBox="0 0 256 256"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <linearGradient id={`bg-${uid}`} x1="20" y1="12" x2="236" y2="244" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1B616E" />
+      <stop offset="52%" stop-color="#0E3640" />
+      <stop offset="100%" stop-color="#071A21" />
+    </linearGradient>
+    <radialGradient id={`gl-${uid}`} cx="0.5" cy="0.4" r="0.58">
+      <stop offset="0%" stop-color="#7EE2F2" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#071A21" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id={`rm-${uid}`} x1="128" y1="0" x2="128" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A6EDF8" stop-opacity="0.50" />
+      <stop offset="32%" stop-color="#FFFFFF" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.45" />
+    </linearGradient>
+    <linearGradient id={`tp-${uid}`} x1="128" y1="46" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF9" />
+      <stop offset="100%" stop-color="#E3ECEE" />
+    </linearGradient>
+    <linearGradient id={`lf-${uid}`} x1="56" y1="92" x2="128" y2="208" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#859FA9" />
+      <stop offset="100%" stop-color="#4A6672" />
+    </linearGradient>
+    <linearGradient id={`rt-${uid}`} x1="128" y1="96" x2="198" y2="208" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#66CCD9" />
+      <stop offset="55%" stop-color="#288698" />
+      <stop offset="100%" stop-color="#124E5B" />
+    </linearGradient>
+    <radialGradient id={`gm-${uid}`} cx="0.35" cy="0.32" r="0.72">
+      <stop offset="0%" stop-color="#FFF1C9" />
+      <stop offset="55%" stop-color="#F5A448" />
+      <stop offset="100%" stop-color="#C84B2E" />
+    </radialGradient>
+  </defs>
+  <rect width="256" height="256" rx="58" fill={`url(#bg-${uid})`} />
+  <rect width="256" height="256" rx="58" fill={`url(#gl-${uid})`} />
+  <rect x="2.5" y="2.5" width="251" height="251" rx="55.5" stroke={`url(#rm-${uid})`} stroke-width="5" />
+  <path d="M128 46L200 87.6L128 129.2L56 87.6L128 46Z" fill={`url(#tp-${uid})`} />
+  <path d="M56 94.2L123.5 133.2V210L56 171V94.2Z" fill={`url(#lf-${uid})`} />
+  <path d="M200 94.2L132.5 133.2V210L200 171V94.2Z" fill={`url(#rt-${uid})`} />
+  <path d="M128 94.5L159.5 112.7V149.1L128 167.3L96.5 149.1V112.7L128 94.5Z" fill="#0A232B" stroke="#F7B25B" stroke-opacity="0.44" stroke-width="2.2" />
+  <circle cx="128" cy="130.9" r="23" fill="#F5A448" fill-opacity="0.22" />
+  <circle cx="128" cy="130.9" r="15.5" fill={`url(#gm-${uid})`} />
+  <circle cx="123" cy="125.8" r="5" fill="#FFFFFF" fill-opacity="0.78" />
+</svg>
