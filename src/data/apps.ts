@@ -358,6 +358,22 @@ export const APPS: AppProduct[] = [
     ],
     screenshots: [
       {
+        src: '/media/petto-stickers/00-iphone-1tap-hub-light.webp',
+        width: 506,
+        height: 1100,
+        orientation: 'portrait',
+        title: '1-Tap Messaging Hub — Light Mode (v1.0.1)',
+        caption: 'Open Apple Messages, export to WhatsApp in 1 tap, or add the Telegram pack — with optical auto-crop framing on every 3D pet.',
+      },
+      {
+        src: '/media/petto-stickers/00-ipad-1tap-hub-dark.webp',
+        width: 825,
+        height: 1100,
+        orientation: 'portrait',
+        title: 'iPad Full Grid & 1-Tap Hub — Dark Mode (v1.0.1)',
+        caption: 'Browse all 30 animated and static 3D companions with instant copy, share, and 1-tap messaging pack export.',
+      },
+      {
         src: '/media/petto-stickers/01-messages-drawer.webp',
         width: 506,
         height: 1100,
