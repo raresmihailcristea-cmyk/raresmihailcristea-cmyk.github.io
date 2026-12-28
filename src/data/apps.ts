@@ -298,19 +298,19 @@ export const APPS: AppProduct[] = [
     shortName: 'Petto Stickers',
     category: 'creative',
     categoryLabel: 'Creative & 3D',
-    status: 'review',
-    statusBadge: '100% Free',
-    statusDetail: 'Free WhatsApp, Telegram & Signal Packs Live Now · Apple iOS App in Review',
+    status: 'live',
+    statusBadge: 'Live · Free',
+    statusDetail: 'Live Free on the Apple App Store (iOS & iPadOS) · Plus Free WhatsApp, Telegram & Signal Packs',
     accent: '#D45B3E',
     icon: '/media/petto-stickers/icon.webp',
     platforms: ['iOS', 'iPadOS', 'Apple Messages', 'WhatsApp', 'Telegram', 'Signal'],
     platformFamilies: ['apple', 'android'],
     tagline: '30 expressive animated and static 3D pet stickers—free for Messages, 1-Tap WhatsApp, Telegram & Signal.',
     summary: '12 animated transparent 3D video stickers + 18 crisp static PNG reactions with optical auto-crop framing and a unified 1-tap Messages, WhatsApp & Telegram hub.',
-    overview: 'Petto Stickers brings the studio’s 3D animal cast directly into everyday chats. Install free animated packs on Telegram, Signal, and WhatsApp immediately, or send them natively from the Apple Messages drawer with zero ads and zero subscription nags.',
+    overview: 'Petto Stickers brings the studio’s 3D animal cast directly into everyday chats. Download free on the Apple App Store for iPhone, iPad, and Apple Messages—or install free animated packs on Telegram, Signal, and WhatsApp immediately with zero ads and zero subscription nags.',
     supportEmail: 'petto@nativecraftapps.com',
     appStoreId: '6852424773',
-    appStoreUrl: 'https://apps.apple.com/app/id6852424773',
+    appStoreUrl: 'https://apps.apple.com/app/petto-stickers-3d-pets/id6852424773',
     trialLabel: '100% Free Forever',
     pricingSummary: 'Free forever',
     pricingTable: {
@@ -346,7 +346,8 @@ export const APPS: AppProduct[] = [
       },
     ],
     storeLinks: [
-      { label: 'Add Free to Telegram', url: 'https://t.me/addstickers/PettoCompanion', platform: 'Telegram', primary: true, live: true },
+      { label: 'Download Free on App Store', url: 'https://apps.apple.com/app/petto-stickers-3d-pets/id6852424773', platform: 'iOS · iPadOS · iMessage', primary: true, live: true },
+      { label: 'Add Free to Telegram', url: 'https://t.me/addstickers/PettoCompanion', platform: 'Telegram', live: true },
       { label: 'Free WhatsApp Sticker Pack', url: 'https://nativecraftapps.com/petto-companion/whatsapp-stickers.html', platform: 'WhatsApp', live: true },
       {
         label: 'Add Free to Signal',
@@ -354,7 +355,6 @@ export const APPS: AppProduct[] = [
         platform: 'Signal',
         live: true,
       },
-      { label: 'Apple App Store (In Review)', url: 'https://apps.apple.com/app/id6852424773', platform: 'iOS · iMessage', live: false },
     ],
     screenshots: [
       {
