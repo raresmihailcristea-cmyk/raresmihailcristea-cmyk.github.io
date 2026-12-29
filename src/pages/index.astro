@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import StudioDropsOptIn from '../components/StudioDropsOptIn.astro';
 import { APPS, LIVE_APP_STORE_APPS } from '../data/apps';
 
 const petto = APPS.find((a) => a.slug === 'petto-companion')!;
@@ -289,6 +290,9 @@ const jsonLd = {
       </p>
     </div>
   </section>
+
+  <!-- 3b. First-Party Opt-In & Free 4K Wallpapers Pack -->
+  <StudioDropsOptIn />
 
   <!-- 4. Engineering Philosophy ("The NativeCraft Standard") -->
   <section class="section-tight" id="philosophy">
